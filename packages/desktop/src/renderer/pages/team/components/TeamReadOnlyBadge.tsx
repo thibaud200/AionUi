@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 type Props = {
   iconColor?: string;
-  /** A review-only member of a full-access team, rather than a read-only team. */
+  /** A member marked read-only in a full-access team, rather than a read-only team. */
   reviewOnly?: boolean;
 };
 
@@ -21,7 +21,7 @@ const TeamReadOnlyBadge: React.FC<Props> = ({ iconColor, reviewOnly = false }) =
         reviewOnly
           ? t('team.permission.reviewOnlyTooltip', {
               defaultValue:
-                "Review only: this member reads and reports. Its edits and commands are refused, and the Leader's mode does not change it.",
+                "Read-only: this member reads and reports. Its edits and commands are refused, and the Leader's mode does not change it. Pick another mode to lift read-only.",
             })
           : t('team.permission.readOnlyTooltip', {
               defaultValue:
@@ -35,7 +35,7 @@ const TeamReadOnlyBadge: React.FC<Props> = ({ iconColor, reviewOnly = false }) =
       >
         <Shield theme='outline' size='14' fill={iconColor} />
         {reviewOnly
-          ? t('team.permission.reviewOnlyBadge', { defaultValue: 'Review only' })
+          ? t('team.permission.reviewOnlyBadge', { defaultValue: 'Read-only' })
           : t('team.permission.readOnlyBadge', { defaultValue: 'Read-only' })}
       </span>
     </Tooltip>

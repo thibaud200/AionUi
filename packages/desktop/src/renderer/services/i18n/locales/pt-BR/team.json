@@ -79,10 +79,10 @@
     "permissionReadOnlyDesc": "A leitura não precisa de aprovação. Edições e comandos são recusados para Claude, Codex e Antigravity; os outros assistentes pedem sua aprovação.",
     "permissionFullAccess": "Acesso total",
     "permissionFullAccessDesc": "Os membros podem editar arquivos e executar comandos. Cada um pede aprovação conforme seu modo.",
-    "reviewOnly": "Somente revisão",
-    "reviewOnlyHelp": "Este membro apenas lê e relata: não pode editar arquivos nem executar comandos. O modo do líder nunca o altera. Útil para um membro que verifica o trabalho dos outros.",
+    "reviewOnly": "Somente leitura",
+    "reviewOnlyHelp": "Este membro começa em somente leitura: lê e relata, sem editar arquivos nem executar comandos, e o modo escolhido para o líder não o altera. Você pode tirar a somente leitura depois escolhendo outro modo na conversa dele.",
     "memberModesBeforeStart": "Escolher o modo de cada membro antes de iniciar",
-    "memberModesBeforeStartHelp": "Marcado: você pode escolher o modo de cada membro na própria conversa dele, mesmo antes de iniciar. Desmarcado: como antes, o modo de um membro só muda enquanto ele trabalha. Em ambos os casos, um modo escolhido para o líder vale para os outros membros, exceto os de somente revisão."
+    "memberModesBeforeStartHelp": "Marcado: você pode escolher o modo de cada membro na conversa dele, mesmo antes de iniciar, e deixar um membro em somente leitura já na criação. Desmarcado: como antes, o modo de um membro só muda enquanto ele trabalha. Em ambos os casos, um modo escolhido para o líder vale para os outros membros, exceto os de somente leitura."
   },
   "removeAgent": {
     "confirmTitle": "Remover Membro da Equipe",
@@ -202,8 +202,8 @@
   "permission": {
     "readOnlyBadge": "Somente leitura",
     "readOnlyTooltip": "Equipe somente leitura: edições e comandos recusados para Claude, Codex e Antigravity; os outros assistentes pedem sua aprovação. Os modos estão bloqueados.",
-    "reviewOnlyBadge": "Somente revisão",
-    "reviewOnlyTooltip": "Somente revisão: este membro lê e relata. Edições e comandos são recusados, e o modo do líder não o altera."
+    "reviewOnlyBadge": "Somente leitura",
+    "reviewOnlyTooltip": "Somente leitura: este membro lê e relata. Edições e comandos são recusados, e o modo do líder não o altera. Escolha outro modo para tirar a somente leitura."
   },
   "attention": {
     "badge": "Aguardando você",

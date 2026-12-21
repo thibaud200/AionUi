@@ -66,6 +66,7 @@ type TeamPageContentProps = {
   warmupPhase: TeamWarmupPhase;
   warmupRuntimeStatus: Map<string, TeamWarmupMemberState>;
   onRetryWarmup: () => void;
+  onTeamChanged: () => void;
 };
 
 const configErrorMessageKey = (error: unknown) => {
@@ -554,6 +555,7 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
   warmupPhase,
   warmupRuntimeStatus,
   onRetryWarmup,
+  onTeamChanged,
 }) => {
   const { t } = useTranslation();
   useActiveLease({ type: 'team', id: team.id });
@@ -823,6 +825,7 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
       runtimeStartingConversationIds={runtimeStartingConversationIds}
       isReadOnly={team.permission_policy === 'read_only'}
       reviewOnlyConversationIds={reviewOnlyConversationIds}
+      onReviewOnlyMemberModeChanged={onTeamChanged}
     >
       <TeamIdentityProvider colorOfConversation={colorOfConversation}>
         {messageContext}
@@ -994,6 +997,10 @@ const TeamPage: React.FC<Props> = ({ team }) => {
   const { user } = useAuth();
   const { mutate: globalMutate } = useSWRConfig();
   const defaultSlotId = team.assistants[0]?.slot_id ?? '';
+  // A read-only member whose mode was picked is no longer read-only: reload the roster.
+  const handleTeamChanged = useCallback(() => {
+    void mutateTeam();
+  }, [mutateTeam]);
 
   const handleRemoveAssistantWithConfirm = useCallback(
     (slot_id: string) => {
@@ -1056,6 +1063,7 @@ const TeamPage: React.FC<Props> = ({ team }) => {
         warmupPhase={warmupPhase}
         warmupRuntimeStatus={warmupRuntimeStatus}
         onRetryWarmup={retryWarmup}
+        onTeamChanged={handleTeamChanged}
       />
     </TeamTabsProvider>
   );

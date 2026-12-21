@@ -7,7 +7,7 @@ import { AssistantOptionLabel, type TeamAssistantOption } from '../assistantSele
 export type TeamMemberDraft = {
   selectionId: string;
   assistant: TeamAssistantOption;
-  /** Review-only member: reads and reports, never edits or runs commands. */
+  /** Read-only member: starts reading and reporting only; picking its mode later lifts it. */
   readOnly?: boolean;
 };
 
@@ -27,7 +27,7 @@ type Props = {
    * 内容变多时在框内滚动。
    */
   listBoxClassName?: string;
-  /** Shown for each teammate (not the Leader) when set: marks it review-only. */
+  /** Shown for each teammate (not the Leader) when set: marks it read-only. */
   onReviewOnlyChange?: (selectionId: string, readOnly: boolean) => void;
 };
 
@@ -105,13 +105,13 @@ const TeamMemberDraftList: React.FC<Props> = ({
                         data-testid={`team-create-member-review-${member.selectionId}`}
                       >
                         <span className='text-12px leading-18px text-t-secondary'>
-                          {t('team.create.reviewOnly', { defaultValue: 'Review only' })}
+                          {t('team.create.reviewOnly', { defaultValue: 'Read-only' })}
                         </span>
                       </Checkbox>
                       <Tooltip
                         content={t('team.create.reviewOnlyHelp', {
                           defaultValue:
-                            "This member only reads and reports: it can't edit files or run commands. The Leader's mode never changes it. Use it for a member that checks the others' work.",
+                            'This member starts read-only: it reads and reports, without editing files or running commands, and the mode picked for the Leader does not change it. You can lift read-only later by picking another mode in its conversation.',
                         })}
                       >
                         <span

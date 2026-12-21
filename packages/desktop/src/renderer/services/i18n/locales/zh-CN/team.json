@@ -79,10 +79,10 @@
     "permissionReadOnlyDesc": "阅读无需审批。Claude、Codex 和 Antigravity 的编辑和命令会被拒绝；其他助手会请求你的审批。",
     "permissionFullAccess": "完全访问",
     "permissionFullAccessDesc": "成员可以编辑文件并运行命令，并按各自的模式请求审批。",
-    "reviewOnly": "仅审查",
-    "reviewOnlyHelp": "该成员只读取并汇报：不能编辑文件或运行命令，Leader 的模式也不会改变它。适合负责检查他人工作的成员。",
+    "reviewOnly": "只读",
+    "reviewOnlyHelp": "该成员以只读方式启动：只读取并汇报，不编辑文件也不运行命令，为 Leader 选择的模式也不会改变它。之后在它的会话中选择其他模式即可解除只读。",
     "memberModesBeforeStart": "在成员启动前选择其模式",
-    "memberModesBeforeStartHelp": "勾选：可以在每个成员自己的会话中选择其模式，即使它尚未启动。不勾选：与以前一样，成员的模式只能在其工作时更改。无论哪种情况，为 Leader 选择的模式都会应用到其他成员，仅审查的成员除外。"
+    "memberModesBeforeStartHelp": "勾选：可以在每个成员自己的会话中选择其模式，即使它尚未启动，并可在创建时把成员设为只读。不勾选：与以前一样，成员的模式只能在其工作时更改。无论哪种情况，为 Leader 选择的模式都会应用到其他成员，只读成员除外。"
   },
   "removeAgent": {
     "confirmTitle": "移除团队成员",
@@ -202,8 +202,8 @@
   "permission": {
     "readOnlyBadge": "只读",
     "readOnlyTooltip": "只读团队：Claude、Codex 和 Antigravity 的编辑和命令会被拒绝；其他助手会请求你的审批。模式已锁定。",
-    "reviewOnlyBadge": "仅审查",
-    "reviewOnlyTooltip": "仅审查：该成员只读取并汇报。其编辑和命令会被拒绝，Leader 的模式也不会改变它。"
+    "reviewOnlyBadge": "只读",
+    "reviewOnlyTooltip": "只读：该成员只读取并汇报。其编辑和命令会被拒绝，Leader 的模式也不会改变它。选择其他模式即可解除只读。"
   },
   "attention": {
     "badge": "等待你的回复",

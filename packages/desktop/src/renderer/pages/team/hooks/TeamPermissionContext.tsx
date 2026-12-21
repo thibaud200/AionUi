@@ -9,7 +9,7 @@ type TeamPermissionContextValue = {
   isLeaderAgent: boolean;
   /** The team was created read-only: every member's mode is locked. */
   isReadOnly: boolean;
-  /** A review-only member: its mode is locked even in a full-access team. */
+  /** A member marked read-only in a full-access team: picking its mode lifts the mark. */
   isReviewOnly: (conversation_id: string) => boolean;
   /** Conversation ID of the leader agent */
   leaderConversationId: string;
@@ -34,6 +34,8 @@ export const TeamPermissionProvider: React.FC<{
   runtimeStartingConversationIds: ReadonlySet<string>;
   isReadOnly?: boolean;
   reviewOnlyConversationIds?: ReadonlySet<string>;
+  /** Called after a read-only member's mode was picked, so the roster reloads its lifted mark. */
+  onReviewOnlyMemberModeChanged?: () => void;
 }> = ({
   children,
   team_id,
@@ -43,6 +45,7 @@ export const TeamPermissionProvider: React.FC<{
   runtimeStartingConversationIds,
   isReadOnly = false,
   reviewOnlyConversationIds,
+  onReviewOnlyMemberModeChanged,
 }) => {
   const warmupPromiseRef = useRef<Promise<void> | null>(null);
 
@@ -78,13 +81,23 @@ export const TeamPermissionProvider: React.FC<{
         warmupSession,
         getConfigOptions: (targetTeamId, conversation_id) =>
           ipcBridge.team.getConfigOptions.invoke({ team_id: targetTeamId, conversation_id }),
-        setConfigOption: (conversation_id, option_id, value) =>
-          ipcBridge.team.setConfigOption.invoke({ team_id, conversation_id, option_id, value }),
+        setConfigOption: async (conversation_id, option_id, value) => {
+          const response = await ipcBridge.team.setConfigOption.invoke({ team_id, conversation_id, option_id, value });
+          if (reviewOnlyConversationIds?.has(conversation_id)) onReviewOnlyMemberModeChanged?.();
+          return response;
+        },
         isConfigOptionBlocked: (conversation_id, _option_id, category) =>
           runtimeStartingConversationIds.has(conversation_id) ||
           (conversation_id === leaderConversationId && category === 'mode' && runtimeStartingConversationIds.size > 0),
       }),
-    [leaderConversationId, runtimeStartingConversationIds, team_id, warmupSession]
+    [
+      leaderConversationId,
+      onReviewOnlyMemberModeChanged,
+      reviewOnlyConversationIds,
+      runtimeStartingConversationIds,
+      team_id,
+      warmupSession,
+    ]
   );
 
   const isReviewOnly = useCallback(

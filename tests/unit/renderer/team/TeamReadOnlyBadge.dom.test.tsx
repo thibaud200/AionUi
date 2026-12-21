@@ -16,11 +16,12 @@ describe('TeamReadOnlyBadge', () => {
     expect(screen.getByTestId('team-read-only-badge').textContent).toBe('Read-only');
   });
 
-  it('names a review-only member and explains it on hover', async () => {
+  it('names a read-only member with the permission wording and says how to lift it', async () => {
     render(<TeamReadOnlyBadge reviewOnly />);
     const badge = screen.getByTestId('team-read-only-badge');
-    expect(badge.textContent).toBe('Review only');
+    expect(badge.textContent).toBe('Read-only');
     fireEvent.mouseEnter(badge);
-    await waitFor(() => expect(screen.getByText(/the Leader's mode does not change it/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/Pick another mode to lift read-only/)).toBeTruthy());
+    expect(screen.getByText(/the Leader's mode does not change it/)).toBeTruthy();
   });
 });

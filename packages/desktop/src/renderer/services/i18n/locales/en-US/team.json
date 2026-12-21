@@ -79,10 +79,10 @@
     "permissionReadOnlyDesc": "Reading needs no approval. Edits and commands are refused for Claude, Codex and Antigravity; other assistants ask for your approval.",
     "permissionFullAccess": "Full access",
     "permissionFullAccessDesc": "Members may edit files and run commands. Each one asks for approval according to its mode.",
-    "reviewOnly": "Review only",
-    "reviewOnlyHelp": "This member only reads and reports: it can't edit files or run commands. The Leader's mode never changes it. Use it for a member that checks the others' work.",
+    "reviewOnly": "Read-only",
+    "reviewOnlyHelp": "This member starts read-only: it reads and reports, without editing files or running commands, and the mode picked for the Leader does not change it. You can lift read-only later by picking another mode in its conversation.",
     "memberModesBeforeStart": "Choose each member's mode before it starts",
-    "memberModesBeforeStartHelp": "Checked: you can pick each member's mode in its own conversation, even before it starts. Unchecked: as before, a member's mode can be changed only while it works. Either way, a mode picked for the Leader applies to the other members, except review-only ones."
+    "memberModesBeforeStartHelp": "Checked: you can pick each member's mode in its own conversation, even before it starts, and make a member read-only right at creation. Unchecked: as before, a member's mode can be changed only while it works. Either way, a mode picked for the Leader applies to the other members, except read-only ones."
   },
   "removeAgent": {
     "confirmTitle": "Remove Team Member",
@@ -202,8 +202,8 @@
   "permission": {
     "readOnlyBadge": "Read-only",
     "readOnlyTooltip": "Read-only team: edits and commands are refused for Claude, Codex and Antigravity; other assistants ask for your approval. Modes are locked.",
-    "reviewOnlyBadge": "Review only",
-    "reviewOnlyTooltip": "Review only: this member reads and reports. Its edits and commands are refused, and the Leader's mode does not change it."
+    "reviewOnlyBadge": "Read-only",
+    "reviewOnlyTooltip": "Read-only: this member reads and reports. Its edits and commands are refused, and the Leader's mode does not change it. Pick another mode to lift read-only."
   },
   "attention": {
     "badge": "Waiting for you",

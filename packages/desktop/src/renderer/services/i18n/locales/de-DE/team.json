@@ -79,10 +79,10 @@
     "permissionReadOnlyDesc": "Lesen braucht keine Freigabe. Änderungen und Befehle werden für Claude, Codex und Antigravity abgelehnt; andere Assistenten fragen um Ihre Freigabe.",
     "permissionFullAccess": "Vollzugriff",
     "permissionFullAccessDesc": "Mitglieder dürfen Dateien bearbeiten und Befehle ausführen. Jedes fragt je nach Modus um Freigabe.",
-    "reviewOnly": "Nur prüfen",
-    "reviewOnlyHelp": "Dieses Mitglied liest nur und berichtet: Es kann keine Dateien bearbeiten und keine Befehle ausführen. Der Modus des Leaders ändert es nie. Ideal für ein Mitglied, das die Arbeit der anderen prüft.",
+    "reviewOnly": "Nur lesen",
+    "reviewOnlyHelp": "Dieses Mitglied startet schreibgeschützt: Es liest und berichtet, ohne Dateien zu bearbeiten oder Befehle auszuführen, und der für den Leader gewählte Modus ändert es nicht. Sie können den Schreibschutz später aufheben, indem Sie in seiner Unterhaltung einen anderen Modus wählen.",
     "memberModesBeforeStart": "Modus jedes Mitglieds vor dem Start wählen",
-    "memberModesBeforeStartHelp": "Aktiviert: Sie können den Modus jedes Mitglieds in seiner eigenen Unterhaltung wählen, auch bevor es startet. Deaktiviert: wie bisher lässt sich der Modus eines Mitglieds nur ändern, während es arbeitet. In beiden Fällen gilt ein für den Leader gewählter Modus für die anderen Mitglieder, außer für die, die nur prüfen."
+    "memberModesBeforeStartHelp": "Aktiviert: Sie können den Modus jedes Mitglieds in seiner Unterhaltung wählen, auch bevor es startet, und ein Mitglied schon beim Erstellen schreibgeschützt machen. Deaktiviert: wie bisher lässt sich der Modus eines Mitglieds nur ändern, während es arbeitet. In beiden Fällen gilt ein für den Leader gewählter Modus für die anderen Mitglieder, außer für schreibgeschützte."
   },
   "removeAgent": {
     "confirmTitle": "Teammitglied entfernen",
@@ -202,8 +202,8 @@
   "permission": {
     "readOnlyBadge": "Nur lesen",
     "readOnlyTooltip": "Schreibgeschütztes Team: Änderungen und Befehle werden für Claude, Codex und Antigravity abgelehnt; andere Assistenten fragen um Ihre Freigabe. Die Modi sind gesperrt.",
-    "reviewOnlyBadge": "Nur prüfen",
-    "reviewOnlyTooltip": "Nur prüfen: Dieses Mitglied liest und berichtet. Bearbeitungen und Befehle werden abgelehnt, und der Modus des Leaders ändert es nicht."
+    "reviewOnlyBadge": "Nur lesen",
+    "reviewOnlyTooltip": "Nur lesen: Dieses Mitglied liest und berichtet. Bearbeitungen und Befehle werden abgelehnt, und der Modus des Leaders ändert es nicht. Wählen Sie einen anderen Modus, um den Schreibschutz aufzuheben."
   },
   "attention": {
     "badge": "Wartet auf Sie",

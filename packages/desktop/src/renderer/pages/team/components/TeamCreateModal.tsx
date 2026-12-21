@@ -151,7 +151,7 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
           assistant_id: member.assistant.id,
           model: modelBySelectionId.get(member.selectionId),
           // Only meaningful in a full-access team: a read-only team is read-only for everyone.
-          ...(isFullAccess && !isLeader && member.readOnly ? { read_only: true } : {}),
+          ...(isFullAccess && memberModesBeforeStart && !isLeader && member.readOnly ? { read_only: true } : {}),
         };
       });
 
@@ -287,7 +287,7 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
             <Tooltip
               content={t('team.create.memberModesBeforeStartHelp', {
                 defaultValue:
-                  "Checked: you can pick each member's mode in its own conversation, even before it starts. Unchecked: as before, a member's mode can be changed only while it works. Either way, a mode picked for the Leader applies to the other members, except review-only ones.",
+                  "Checked: you can pick each member's mode in its own conversation, even before it starts, and make a member read-only right at creation. Unchecked: as before, a member's mode can be changed only while it works. Either way, a mode picked for the Leader applies to the other members, except read-only ones.",
               })}
             >
               <span
@@ -332,7 +332,9 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
           leaderSelectionId={leaderSelectionId}
           onLeaderChange={setLeaderSelectionId}
           onRemove={handleRemoveDraft}
-          onReviewOnlyChange={permissionPolicy === 'full_access' ? handleReviewOnlyChange : undefined}
+          onReviewOnlyChange={
+            permissionPolicy === 'full_access' && memberModesBeforeStart ? handleReviewOnlyChange : undefined
+          }
         />
         <div className='mt-14px shrink-0 border-t border-border-2 pt-14px'>{teamFields}</div>
       </section>
@@ -377,7 +379,9 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
           leaderSelectionId={leaderSelectionId}
           onLeaderChange={setLeaderSelectionId}
           onRemove={handleRemoveDraft}
-          onReviewOnlyChange={permissionPolicy === 'full_access' ? handleReviewOnlyChange : undefined}
+          onReviewOnlyChange={
+            permissionPolicy === 'full_access' && memberModesBeforeStart ? handleReviewOnlyChange : undefined
+          }
           headerAction={addMemberDropdown}
           listBoxClassName='!max-h-[38vh]'
         />
