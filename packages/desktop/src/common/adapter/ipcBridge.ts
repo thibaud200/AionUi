@@ -2256,6 +2256,7 @@ export const team = {
       agents: p.agents.map(toBackendAssistant),
       ...(p.workspace ? { workspace: p.workspace } : {}),
       ...(p.permission_policy ? { permission_policy: p.permission_policy } : {}),
+      ...(p.member_modes_before_start ? { member_modes_before_start: true } : {}),
     })),
     fromBackendTeam
   ),

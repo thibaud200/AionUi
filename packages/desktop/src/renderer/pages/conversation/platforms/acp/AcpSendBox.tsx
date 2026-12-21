@@ -130,8 +130,10 @@ const AcpSendBox: React.FC<{
   // In team mode, all agents show the permission mode selector (members don't propagate)
   const showModeSelector = true;
   const isLeaderInTeam = teamPermission && conversation_id === teamPermission.leaderConversationId;
-  // A read-only team locks every member's mode: show the lock, not the picker.
-  const teamReadOnly = Boolean(teamPermission?.isReadOnly);
+  // A read-only team locks every member's mode, and a review-only member its
+  // own: show the lock, not the picker.
+  const reviewOnly = Boolean(teamPermission?.isReviewOnly?.(conversation_id));
+  const teamReadOnly = Boolean(teamPermission?.isReadOnly) || reviewOnly;
   const { checkAndUpdateTitle } = useAutoTitle();
   const { atPath, uploadFile, setAtPath, setUploadFile, content, setContent } = useSendBoxDraft(conversation_id);
   const layout = useLayoutContext();
@@ -854,7 +856,12 @@ Please check your local CLI tool authentication status`,
         }
         rightTools={
           <div className='flex items-center gap-8px min-w-0'>
-            {showModeSelector && teamReadOnly && <TeamReadOnlyBadge iconColor={iconColors.secondary} />}
+            {showModeSelector && teamReadOnly && (
+              <TeamReadOnlyBadge
+                iconColor={iconColors.secondary}
+                reviewOnly={reviewOnly && !teamPermission?.isReadOnly}
+              />
+            )}
             {showModeSelector && !teamReadOnly && (
               <AgentModeSelector
                 backend={backend}

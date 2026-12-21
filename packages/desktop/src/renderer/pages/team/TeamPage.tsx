@@ -579,6 +579,10 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
 
   const leaderConversationId = leadAssistant?.conversation_id ?? '';
   const isLeaderAssistant = activeAssistant?.role === 'leader';
+  const reviewOnlyConversationIds = useMemo(
+    () => new Set(team.assistants.filter((assistant) => assistant.read_only).map((a) => a.conversation_id)),
+    [team.assistants]
+  );
   const allConversationIds = useMemo(
     () => assistants.map((assistant) => assistant.conversation_id).filter(Boolean),
     [assistants]
@@ -818,6 +822,7 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
       allConversationIds={allConversationIds}
       runtimeStartingConversationIds={runtimeStartingConversationIds}
       isReadOnly={team.permission_policy === 'read_only'}
+      reviewOnlyConversationIds={reviewOnlyConversationIds}
     >
       <TeamIdentityProvider colorOfConversation={colorOfConversation}>
         {messageContext}

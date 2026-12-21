@@ -78,7 +78,11 @@
     "permissionReadOnly": "Somente leitura (recomendado)",
     "permissionReadOnlyDesc": "A leitura não precisa de aprovação. Edições e comandos são recusados para Claude, Codex e Antigravity; os outros assistentes pedem sua aprovação.",
     "permissionFullAccess": "Acesso total",
-    "permissionFullAccessDesc": "Os membros podem editar arquivos e executar comandos. Cada um pede aprovação conforme seu modo."
+    "permissionFullAccessDesc": "Os membros podem editar arquivos e executar comandos. Cada um pede aprovação conforme seu modo.",
+    "reviewOnly": "Somente revisão",
+    "reviewOnlyHelp": "Este membro apenas lê e relata: não pode editar arquivos nem executar comandos. O modo do líder nunca o altera. Útil para um membro que verifica o trabalho dos outros.",
+    "memberModesBeforeStart": "Escolher o modo de cada membro antes de iniciar",
+    "memberModesBeforeStartHelp": "Marcado: você pode escolher o modo de cada membro na própria conversa dele, mesmo antes de iniciar. Desmarcado: como antes, o modo de um membro só muda enquanto ele trabalha. Em ambos os casos, um modo escolhido para o líder vale para os outros membros, exceto os de somente revisão."
   },
   "removeAgent": {
     "confirmTitle": "Remover Membro da Equipe",
@@ -197,7 +201,9 @@
   },
   "permission": {
     "readOnlyBadge": "Somente leitura",
-    "readOnlyTooltip": "Equipe somente leitura: edições e comandos recusados para Claude, Codex e Antigravity; os outros assistentes pedem sua aprovação. Os modos estão bloqueados."
+    "readOnlyTooltip": "Equipe somente leitura: edições e comandos recusados para Claude, Codex e Antigravity; os outros assistentes pedem sua aprovação. Os modos estão bloqueados.",
+    "reviewOnlyBadge": "Somente revisão",
+    "reviewOnlyTooltip": "Somente revisão: este membro lê e relata. Edições e comandos são recusados, e o modo do líder não o altera."
   },
   "attention": {
     "badge": "Aguardando você",

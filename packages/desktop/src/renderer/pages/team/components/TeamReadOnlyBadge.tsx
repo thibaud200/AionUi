@@ -5,27 +5,38 @@ import { useTranslation } from 'react-i18next';
 
 type Props = {
   iconColor?: string;
+  /** A review-only member of a full-access team, rather than a read-only team. */
+  reviewOnly?: boolean;
 };
 
 /**
  * Stands in for the permission-mode picker in a read-only team: the members'
  * modes are locked, so there is nothing to pick.
  */
-const TeamReadOnlyBadge: React.FC<Props> = ({ iconColor }) => {
+const TeamReadOnlyBadge: React.FC<Props> = ({ iconColor, reviewOnly = false }) => {
   const { t } = useTranslation();
   return (
     <Tooltip
-      content={t('team.permission.readOnlyTooltip', {
-        defaultValue:
-          'Read-only team: edits and commands are refused for Claude, Codex and Antigravity; other assistants ask for your approval. Modes are locked.',
-      })}
+      content={
+        reviewOnly
+          ? t('team.permission.reviewOnlyTooltip', {
+              defaultValue:
+                "Review only: this member reads and reports. Its edits and commands are refused, and the Leader's mode does not change it.",
+            })
+          : t('team.permission.readOnlyTooltip', {
+              defaultValue:
+                'Read-only team: edits and commands are refused for Claude, Codex and Antigravity; other assistants ask for your approval. Modes are locked.',
+            })
+      }
     >
       <span
         data-testid='team-read-only-badge'
         className='inline-flex items-center gap-4px whitespace-nowrap rounded-full border border-solid border-border-2 px-8px py-2px text-12px leading-18px text-t-secondary'
       >
         <Shield theme='outline' size='14' fill={iconColor} />
-        {t('team.permission.readOnlyBadge', { defaultValue: 'Read-only' })}
+        {reviewOnly
+          ? t('team.permission.reviewOnlyBadge', { defaultValue: 'Review only' })
+          : t('team.permission.readOnlyBadge', { defaultValue: 'Read-only' })}
       </span>
     </Tooltip>
   );

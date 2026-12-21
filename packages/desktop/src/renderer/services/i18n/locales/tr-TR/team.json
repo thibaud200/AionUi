@@ -78,7 +78,11 @@
     "permissionReadOnly": "Salt okunur (önerilen)",
     "permissionReadOnlyDesc": "Okuma onay gerektirmez. Claude, Codex ve Antigravity için düzenlemeler ve komutlar reddedilir; diğer asistanlar onayınızı ister.",
     "permissionFullAccess": "Tam erişim",
-    "permissionFullAccessDesc": "Üyeler dosyaları düzenleyebilir ve komut çalıştırabilir. Her biri moduna göre onay ister."
+    "permissionFullAccessDesc": "Üyeler dosyaları düzenleyebilir ve komut çalıştırabilir. Her biri moduna göre onay ister.",
+    "reviewOnly": "Yalnızca inceleme",
+    "reviewOnlyHelp": "Bu üye yalnızca okur ve rapor verir: dosya düzenleyemez ve komut çalıştıramaz. Liderin modu onu asla değiştirmez. Diğerlerinin işini kontrol eden bir üye için uygundur.",
+    "memberModesBeforeStart": "Her üyenin modunu başlamadan önce seç",
+    "memberModesBeforeStartHelp": "İşaretli: her üyenin modunu, başlamadan önce bile kendi sohbetinde seçebilirsiniz. İşaretsiz: eskisi gibi, bir üyenin modu yalnızca çalışırken değiştirilebilir. Her iki durumda da lider için seçilen mod, yalnızca inceleme yapanlar dışındaki diğer üyelere uygulanır."
   },
   "removeAgent": {
     "confirmTitle": "Takım Üyesini Kaldır",
@@ -197,7 +201,9 @@
   },
   "permission": {
     "readOnlyBadge": "Salt okunur",
-    "readOnlyTooltip": "Salt okunur takım: Claude, Codex ve Antigravity için düzenlemeler ve komutlar reddedilir; diğer asistanlar onayınızı ister. Modlar kilitlidir."
+    "readOnlyTooltip": "Salt okunur takım: Claude, Codex ve Antigravity için düzenlemeler ve komutlar reddedilir; diğer asistanlar onayınızı ister. Modlar kilitlidir.",
+    "reviewOnlyBadge": "Yalnızca inceleme",
+    "reviewOnlyTooltip": "Yalnızca inceleme: bu üye okur ve rapor verir. Düzenlemeleri ve komutları reddedilir; liderin modu onu değiştirmez."
   },
   "attention": {
     "badge": "Yanıtınızı bekliyor",

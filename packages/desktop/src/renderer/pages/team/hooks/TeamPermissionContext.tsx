@@ -9,6 +9,8 @@ type TeamPermissionContextValue = {
   isLeaderAgent: boolean;
   /** The team was created read-only: every member's mode is locked. */
   isReadOnly: boolean;
+  /** A review-only member: its mode is locked even in a full-access team. */
+  isReviewOnly: (conversation_id: string) => boolean;
   /** Conversation ID of the leader agent */
   leaderConversationId: string;
   /** All agent conversation IDs in this team (for centralized confirmation listening) */
@@ -31,6 +33,7 @@ export const TeamPermissionProvider: React.FC<{
   allConversationIds: string[];
   runtimeStartingConversationIds: ReadonlySet<string>;
   isReadOnly?: boolean;
+  reviewOnlyConversationIds?: ReadonlySet<string>;
 }> = ({
   children,
   team_id,
@@ -39,6 +42,7 @@ export const TeamPermissionProvider: React.FC<{
   allConversationIds,
   runtimeStartingConversationIds,
   isReadOnly = false,
+  reviewOnlyConversationIds,
 }) => {
   const warmupPromiseRef = useRef<Promise<void> | null>(null);
 
@@ -83,11 +87,17 @@ export const TeamPermissionProvider: React.FC<{
     [leaderConversationId, runtimeStartingConversationIds, team_id, warmupSession]
   );
 
+  const isReviewOnly = useCallback(
+    (conversation_id: string) => Boolean(reviewOnlyConversationIds?.has(conversation_id)),
+    [reviewOnlyConversationIds]
+  );
+
   const value = useMemo<TeamPermissionContextValue>(
     () => ({
       isTeamMode: true,
       isLeaderAgent,
       isReadOnly,
+      isReviewOnly,
       leaderConversationId,
       allConversationIds,
       propagateMode,
@@ -97,6 +107,7 @@ export const TeamPermissionProvider: React.FC<{
     [
       isLeaderAgent,
       isReadOnly,
+      isReviewOnly,
       leaderConversationId,
       allConversationIds,
       propagateMode,

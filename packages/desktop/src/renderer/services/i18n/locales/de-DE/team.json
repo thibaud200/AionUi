@@ -78,7 +78,11 @@
     "permissionReadOnly": "Nur lesen (empfohlen)",
     "permissionReadOnlyDesc": "Lesen braucht keine Freigabe. Änderungen und Befehle werden für Claude, Codex und Antigravity abgelehnt; andere Assistenten fragen um Ihre Freigabe.",
     "permissionFullAccess": "Vollzugriff",
-    "permissionFullAccessDesc": "Mitglieder dürfen Dateien bearbeiten und Befehle ausführen. Jedes fragt je nach Modus um Freigabe."
+    "permissionFullAccessDesc": "Mitglieder dürfen Dateien bearbeiten und Befehle ausführen. Jedes fragt je nach Modus um Freigabe.",
+    "reviewOnly": "Nur prüfen",
+    "reviewOnlyHelp": "Dieses Mitglied liest nur und berichtet: Es kann keine Dateien bearbeiten und keine Befehle ausführen. Der Modus des Leaders ändert es nie. Ideal für ein Mitglied, das die Arbeit der anderen prüft.",
+    "memberModesBeforeStart": "Modus jedes Mitglieds vor dem Start wählen",
+    "memberModesBeforeStartHelp": "Aktiviert: Sie können den Modus jedes Mitglieds in seiner eigenen Unterhaltung wählen, auch bevor es startet. Deaktiviert: wie bisher lässt sich der Modus eines Mitglieds nur ändern, während es arbeitet. In beiden Fällen gilt ein für den Leader gewählter Modus für die anderen Mitglieder, außer für die, die nur prüfen."
   },
   "removeAgent": {
     "confirmTitle": "Teammitglied entfernen",
@@ -197,7 +201,9 @@
   },
   "permission": {
     "readOnlyBadge": "Nur lesen",
-    "readOnlyTooltip": "Schreibgeschütztes Team: Änderungen und Befehle werden für Claude, Codex und Antigravity abgelehnt; andere Assistenten fragen um Ihre Freigabe. Die Modi sind gesperrt."
+    "readOnlyTooltip": "Schreibgeschütztes Team: Änderungen und Befehle werden für Claude, Codex und Antigravity abgelehnt; andere Assistenten fragen um Ihre Freigabe. Die Modi sind gesperrt.",
+    "reviewOnlyBadge": "Nur prüfen",
+    "reviewOnlyTooltip": "Nur prüfen: Dieses Mitglied liest und berichtet. Bearbeitungen und Befehle werden abgelehnt, und der Modus des Leaders ändert es nicht."
   },
   "attention": {
     "badge": "Wartet auf Sie",

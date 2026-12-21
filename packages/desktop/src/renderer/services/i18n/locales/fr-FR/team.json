@@ -78,7 +78,11 @@
     "permissionReadOnly": "Lecture seule (recommandé)",
     "permissionReadOnlyDesc": "La lecture se fait sans validation. Modifications et commandes sont refusées pour Claude, Codex et Antigravity ; les autres IA demandent votre validation.",
     "permissionFullAccess": "Accès complet",
-    "permissionFullAccessDesc": "Les membres peuvent modifier des fichiers et lancer des commandes. Chacun demande une validation selon son mode."
+    "permissionFullAccessDesc": "Les membres peuvent modifier des fichiers et lancer des commandes. Chacun demande une validation selon son mode.",
+    "reviewOnly": "Validation seulement",
+    "reviewOnlyHelp": "Ce membre lit et rend compte, sans modifier de fichier ni lancer de commande. Le mode du chef ne le change jamais. Pratique pour un membre qui vérifie le travail des autres.",
+    "memberModesBeforeStart": "Choisir le mode de chaque membre avant son lancement",
+    "memberModesBeforeStartHelp": "Coché : vous pouvez choisir le mode de chaque membre dans sa conversation, même avant qu'il démarre. Décoché : comme avant, le mode d'un membre ne se change que pendant qu'il travaille. Dans les deux cas, un mode choisi chez le chef s'applique aux autres membres, sauf à ceux en validation seulement."
   },
   "removeAgent": {
     "confirmTitle": "Retirer un membre de l'équipe",
@@ -197,7 +201,9 @@
   },
   "permission": {
     "readOnlyBadge": "Lecture seule",
-    "readOnlyTooltip": "Équipe en lecture seule : modifications et commandes refusées pour Claude, Codex et Antigravity ; les autres IA demandent votre validation. Les modes sont verrouillés."
+    "readOnlyTooltip": "Équipe en lecture seule : modifications et commandes refusées pour Claude, Codex et Antigravity ; les autres IA demandent votre validation. Les modes sont verrouillés.",
+    "reviewOnlyBadge": "Validation seulement",
+    "reviewOnlyTooltip": "Validation seulement : ce membre lit et rend compte. Ses modifications et ses commandes sont refusées, et le mode du chef ne le change pas."
   },
   "attention": {
     "badge": "Attend votre réponse",

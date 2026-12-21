@@ -144,8 +144,10 @@ const AionrsSendBox: React.FC<{
   const { current_model } = modelSelection;
   const teamPermission = useTeamPermission();
   const propagateMode = teamPermission?.propagateMode;
-  // A read-only team locks every member's mode: show the lock, not the picker.
-  const teamReadOnly = Boolean(teamPermission?.isReadOnly);
+  // A read-only team locks every member's mode, and a review-only member its
+  // own: show the lock, not the picker.
+  const reviewOnly = Boolean(teamPermission?.isReviewOnly?.(conversation_id));
+  const teamReadOnly = Boolean(teamPermission?.isReadOnly) || reviewOnly;
 
   const { thought, running, turnStartedAtMs, setActiveMsgId, setWaitingResponse, resetState } = useAionrsMessage(
     conversation_id,
@@ -808,7 +810,10 @@ const AionrsSendBox: React.FC<{
         rightTools={
           <div className='flex items-center gap-8px min-w-0'>
             {teamReadOnly ? (
-              <TeamReadOnlyBadge iconColor={iconColors.secondary} />
+              <TeamReadOnlyBadge
+                iconColor={iconColors.secondary}
+                reviewOnly={reviewOnly && !teamPermission?.isReadOnly}
+              />
             ) : (
               <AgentModeSelector
                 backend='aionrs'

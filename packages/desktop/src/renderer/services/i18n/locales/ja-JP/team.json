@@ -78,7 +78,11 @@
     "permissionReadOnly": "読み取り専用（推奨）",
     "permissionReadOnlyDesc": "読み取りに承認は不要です。Claude・Codex・Antigravity では編集とコマンドは拒否され、その他のアシスタントは承認を求めます。",
     "permissionFullAccess": "フルアクセス",
-    "permissionFullAccessDesc": "メンバーはファイルの編集やコマンドの実行ができます。各メンバーはモードに応じて承認を求めます。"
+    "permissionFullAccessDesc": "メンバーはファイルの編集やコマンドの実行ができます。各メンバーはモードに応じて承認を求めます。",
+    "reviewOnly": "レビューのみ",
+    "reviewOnlyHelp": "このメンバーは読んで報告するだけで、ファイルの編集やコマンドの実行はできません。リーダーのモードの影響も受けません。他のメンバーの作業を確認する役に向いています。",
+    "memberModesBeforeStart": "開始前に各メンバーのモードを選ぶ",
+    "memberModesBeforeStartHelp": "オン：各メンバーのモードを、開始前でもそのメンバーの会話で選べます。オフ：これまでどおり、メンバーのモードは作業中にのみ変更できます。どちらの場合も、リーダーで選んだモードはレビューのみのメンバーを除く他のメンバーに適用されます。"
   },
   "removeAgent": {
     "confirmTitle": "チームメンバーを削除",
@@ -197,7 +201,9 @@
   },
   "permission": {
     "readOnlyBadge": "読み取り専用",
-    "readOnlyTooltip": "読み取り専用チーム：Claude・Codex・Antigravity では編集とコマンドは拒否され、その他のアシスタントは承認を求めます。モードはロックされています。"
+    "readOnlyTooltip": "読み取り専用チーム：Claude・Codex・Antigravity では編集とコマンドは拒否され、その他のアシスタントは承認を求めます。モードはロックされています。",
+    "reviewOnlyBadge": "レビューのみ",
+    "reviewOnlyTooltip": "レビューのみ：このメンバーは読んで報告します。編集とコマンドは拒否され、リーダーのモードでも変わりません。"
   },
   "attention": {
     "badge": "回答待ち",
