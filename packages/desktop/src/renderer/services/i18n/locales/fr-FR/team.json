@@ -16,9 +16,9 @@
     "renameCancel": "Annuler",
     "renameSuccess": "Équipe renommée",
     "deleteSuccess": "Équipe supprimée",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "Archiver",
+    "archiveSuccess": "Équipe archivée",
+    "archiveFailed": "Échec de l'archivage de l'équipe"
   },
   "newAgent": "Nouvel agent",
   "noMessages": "Aucun message pour l'instant.",

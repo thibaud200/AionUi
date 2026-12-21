@@ -83,13 +83,13 @@
     "archive": "Arquivar",
     "archiveSuccess": "Arquivado",
     "archiveFailed": "Falha ao arquivar",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving..."
+    "batchArchive": "Arquivar em Lote",
+    "batchArchiveConfirm": "Arquivar {{count}} tópicos selecionados? Você pode restaurá-los ou excluí-los em Arquivados nas Configurações.",
+    "batchArchiveSuccess": "{{count}} tópicos arquivados",
+    "archiveProject": "Arquivar projeto",
+    "archiveProjectTitle": "Arquivar projeto",
+    "archiveProjectConfirm": "Arquivar o projeto \"{{name}}\"? Suas {{count}} conversa(s) também serão arquivadas. Você pode restaurá-las ou excluí-las em Arquivados nas Configurações.",
+    "archiving": "Arquivando..."
   },
   "historySearch": {
     "tooltip": "Pesquisar mensagens",

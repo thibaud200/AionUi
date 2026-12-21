@@ -83,13 +83,13 @@
     "archive": "アーカイブ",
     "archiveSuccess": "アーカイブしました",
     "archiveFailed": "アーカイブに失敗しました",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving..."
+    "batchArchive": "一括アーカイブ",
+    "batchArchiveConfirm": "選択した {{count}} 件の会話をアーカイブしますか？設定の「アーカイブ」から復元または削除できます。",
+    "batchArchiveSuccess": "{{count}} 件の会話をアーカイブしました",
+    "archiveProject": "プロジェクトをアーカイブ",
+    "archiveProjectTitle": "プロジェクトをアーカイブ",
+    "archiveProjectConfirm": "プロジェクト「{{name}}」をアーカイブしますか？その {{count}} 件の会話もアーカイブされます。設定の「アーカイブ」から復元または削除できます。",
+    "archiving": "アーカイブ中..."
   },
   "historySearch": {
     "tooltip": "メッセージを検索",

@@ -83,13 +83,13 @@
     "archive": "보관",
     "archiveSuccess": "보관됨",
     "archiveFailed": "보관 실패",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving..."
+    "batchArchive": "일괄 보관",
+    "batchArchiveConfirm": "선택한 대화 {{count}}개를 보관할까요? 설정의 보관함에서 복원하거나 삭제할 수 있습니다.",
+    "batchArchiveSuccess": "대화 {{count}}개를 보관했습니다",
+    "archiveProject": "프로젝트 보관",
+    "archiveProjectTitle": "프로젝트 보관",
+    "archiveProjectConfirm": "\"{{name}}\" 프로젝트를 보관할까요? 대화 {{count}}개도 함께 보관됩니다. 설정의 보관함에서 복원하거나 삭제할 수 있습니다.",
+    "archiving": "보관 중..."
   },
   "historySearch": {
     "tooltip": "메시지 검색",

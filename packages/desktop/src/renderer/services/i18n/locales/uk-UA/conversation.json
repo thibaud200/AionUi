@@ -87,13 +87,13 @@
     "archive": "Архівувати",
     "archiveSuccess": "Заархівовано",
     "archiveFailed": "Не вдалося заархівувати",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving..."
+    "batchArchive": "Масове архівування",
+    "batchArchiveConfirm": "Архівувати вибрані теми ({{count}})? Їх можна відновити або видалити в розділі «Архів» у налаштуваннях.",
+    "batchArchiveSuccess": "Заархівовано тем: {{count}}",
+    "archiveProject": "Архівувати проєкт",
+    "archiveProjectTitle": "Архівувати проєкт",
+    "archiveProjectConfirm": "Архівувати проєкт «{{name}}»? Його чати ({{count}}) також буде заархівовано. Їх можна відновити або видалити в розділі «Архів» у налаштуваннях.",
+    "archiving": "Архівування..."
   },
   "historySearch": {
     "tooltip": "Пошук повідомлень",

@@ -83,13 +83,13 @@
     "archive": "Archivieren",
     "archiveSuccess": "Archiviert",
     "archiveFailed": "Archivieren fehlgeschlagen",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving..."
+    "batchArchive": "Stapelarchivierung",
+    "batchArchiveConfirm": "{{count}} ausgewählte Themen archivieren? Sie können sie unter „Archiv“ in den Einstellungen wiederherstellen oder löschen.",
+    "batchArchiveSuccess": "{{count}} Themen archiviert",
+    "archiveProject": "Projekt archivieren",
+    "archiveProjectTitle": "Projekt archivieren",
+    "archiveProjectConfirm": "Projekt „{{name}}“ archivieren? Seine {{count}} Unterhaltung(en) werden ebenfalls archiviert. Sie können sie unter „Archiv“ in den Einstellungen wiederherstellen oder löschen.",
+    "archiving": "Wird archiviert..."
   },
   "historySearch": {
     "tooltip": "Nachrichten durchsuchen",

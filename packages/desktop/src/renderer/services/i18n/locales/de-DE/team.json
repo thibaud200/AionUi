@@ -16,9 +16,9 @@
     "renameCancel": "Abbrechen",
     "renameSuccess": "Team umbenannt",
     "deleteSuccess": "Team gelöscht",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "Archivieren",
+    "archiveSuccess": "Team archiviert",
+    "archiveFailed": "Archivieren des Teams fehlgeschlagen"
   },
   "newAgent": "Neuer Agent",
   "noMessages": "Noch keine Nachrichten.",

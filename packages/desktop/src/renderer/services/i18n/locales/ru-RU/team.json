@@ -16,9 +16,9 @@
     "renameCancel": "Отмена",
     "renameSuccess": "Команда переименована",
     "deleteSuccess": "Команда удалена",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "Архивировать",
+    "archiveSuccess": "Команда архивирована",
+    "archiveFailed": "Не удалось архивировать команду"
   },
   "newAgent": "Новый ассистент",
   "noMessages": "Пока нет сообщений.",
