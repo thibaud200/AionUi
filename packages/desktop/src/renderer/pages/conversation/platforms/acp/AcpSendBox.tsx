@@ -36,7 +36,7 @@ import { useConversationRuntimeView } from '@/renderer/pages/conversation/runtim
 import { getConversationRuntimeWorkspaceErrorMessage } from '@/renderer/pages/conversation/utils/conversationCreateError';
 import { getChatSurfaceWidthClass } from '@/renderer/pages/conversation/utils/chatSurfaceWidth';
 import { useTeamPermission } from '@/renderer/pages/team/hooks/TeamPermissionContext';
-import TeamReadOnlyBadge from '@/renderer/pages/team/components/TeamReadOnlyBadge';
+import TeamReadOnlyBadge from '@/renderer/pages/team/components/permission/TeamReadOnlyBadge';
 import type { TeamSendBoxRuntime } from '@/renderer/pages/team/components/teamSendRuntime';
 import { allSupportedExts } from '@/renderer/services/FileService';
 import { iconColors } from '@/renderer/styles/colors';

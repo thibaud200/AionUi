@@ -203,7 +203,14 @@
     "readOnlyBadge": "Read-only",
     "readOnlyTooltip": "Read-only team: edits and commands are refused for Claude, Codex and Antigravity; other assistants ask for your approval. Modes are locked.",
     "reviewOnlyBadge": "Read-only",
-    "reviewOnlyTooltip": "Read-only: this member reads and reports. Its edits and commands are refused, and the Leader's mode does not change it. Pick another mode to lift read-only."
+    "reviewOnlyTooltip": "Read-only: this member reads and reports. Its edits and commands are refused, and the Leader's mode does not change it. Pick another mode to lift read-only.",
+    "changeTitle": "Change the team permissions to {{policy}}?",
+    "changeToReadOnly": "Every member restarts read-only: it reads and reports, and modes are locked. Conversations are kept.",
+    "changeToFullAccess": "Every member restarts with full access, except the members marked read-only. Modes can be picked again. Conversations are kept.",
+    "changeConfirm": "Change",
+    "changeSuccess": "Team permissions changed",
+    "changeBusy": "A member is still working. Try again once it has finished.",
+    "changeFailed": "Couldn't change the team permissions"
   },
   "attention": {
     "badge": "Waiting for you",

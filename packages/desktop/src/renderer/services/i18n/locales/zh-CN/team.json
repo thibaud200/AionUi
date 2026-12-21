@@ -203,7 +203,14 @@
     "readOnlyBadge": "只读",
     "readOnlyTooltip": "只读团队：Claude、Codex 和 Antigravity 的编辑和命令会被拒绝；其他助手会请求你的审批。模式已锁定。",
     "reviewOnlyBadge": "只读",
-    "reviewOnlyTooltip": "只读：该成员只读取并汇报。其编辑和命令会被拒绝，Leader 的模式也不会改变它。选择其他模式即可解除只读。"
+    "reviewOnlyTooltip": "只读：该成员只读取并汇报。其编辑和命令会被拒绝，Leader 的模式也不会改变它。选择其他模式即可解除只读。",
+    "changeTitle": "将团队权限改为「{{policy}}」？",
+    "changeToReadOnly": "每个成员都会以只读方式重启：只读取并汇报，模式被锁定。会话会保留。",
+    "changeToFullAccess": "每个成员都会以完全访问方式重启，标记为只读的成员除外。可以重新选择模式。会话会保留。",
+    "changeConfirm": "更改",
+    "changeSuccess": "团队权限已更改",
+    "changeBusy": "仍有成员在工作。请在其完成后重试。",
+    "changeFailed": "无法更改团队权限"
   },
   "attention": {
     "badge": "等待你的回复",

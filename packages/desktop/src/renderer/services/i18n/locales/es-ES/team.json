@@ -203,7 +203,14 @@
     "readOnlyBadge": "Solo lectura",
     "readOnlyTooltip": "Equipo de solo lectura: ediciones y comandos rechazados para Claude, Codex y Antigravity; los demás asistentes piden tu aprobación. Los modos están bloqueados.",
     "reviewOnlyBadge": "Solo lectura",
-    "reviewOnlyTooltip": "Solo lectura: este miembro lee e informa. Sus ediciones y comandos se rechazan, y el modo del líder no lo cambia. Elige otro modo para quitar la solo lectura."
+    "reviewOnlyTooltip": "Solo lectura: este miembro lee e informa. Sus ediciones y comandos se rechazan, y el modo del líder no lo cambia. Elige otro modo para quitar la solo lectura.",
+    "changeTitle": "¿Cambiar los permisos del equipo a \"{{policy}}\"?",
+    "changeToReadOnly": "Cada miembro se reinicia en solo lectura: lee e informa, y los modos quedan bloqueados. Las conversaciones se conservan.",
+    "changeToFullAccess": "Cada miembro se reinicia con acceso completo, salvo los marcados como solo lectura. Los modos se pueden volver a elegir. Las conversaciones se conservan.",
+    "changeConfirm": "Cambiar",
+    "changeSuccess": "Permisos del equipo cambiados",
+    "changeBusy": "Un miembro sigue trabajando. Inténtalo de nuevo cuando termine.",
+    "changeFailed": "No se pudieron cambiar los permisos del equipo"
   },
   "attention": {
     "badge": "Espera su respuesta",

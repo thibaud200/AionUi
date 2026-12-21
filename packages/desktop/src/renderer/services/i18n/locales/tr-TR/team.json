@@ -203,7 +203,14 @@
     "readOnlyBadge": "Salt okunur",
     "readOnlyTooltip": "Salt okunur takım: Claude, Codex ve Antigravity için düzenlemeler ve komutlar reddedilir; diğer asistanlar onayınızı ister. Modlar kilitlidir.",
     "reviewOnlyBadge": "Salt okunur",
-    "reviewOnlyTooltip": "Salt okunur: bu üye okur ve rapor verir. Düzenlemeleri ve komutları reddedilir; liderin modu onu değiştirmez. Salt okunurluğu kaldırmak için başka bir mod seçin."
+    "reviewOnlyTooltip": "Salt okunur: bu üye okur ve rapor verir. Düzenlemeleri ve komutları reddedilir; liderin modu onu değiştirmez. Salt okunurluğu kaldırmak için başka bir mod seçin.",
+    "changeTitle": "Takım izinleri \"{{policy}}\" olarak değiştirilsin mi?",
+    "changeToReadOnly": "Her üye salt okunur olarak yeniden başlar: okur ve rapor verir, modlar kilitlenir. Sohbetler korunur.",
+    "changeToFullAccess": "Her üye tam erişimle yeniden başlar, salt okunur işaretlenenler hariç. Modlar yeniden seçilebilir. Sohbetler korunur.",
+    "changeConfirm": "Değiştir",
+    "changeSuccess": "Takım izinleri değiştirildi",
+    "changeBusy": "Bir üye hâlâ çalışıyor. Bitirdiğinde yeniden deneyin.",
+    "changeFailed": "Takım izinleri değiştirilemedi"
   },
   "attention": {
     "badge": "Yanıtınızı bekliyor",

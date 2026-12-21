@@ -203,7 +203,14 @@
     "readOnlyBadge": "Nur lesen",
     "readOnlyTooltip": "Schreibgeschütztes Team: Änderungen und Befehle werden für Claude, Codex und Antigravity abgelehnt; andere Assistenten fragen um Ihre Freigabe. Die Modi sind gesperrt.",
     "reviewOnlyBadge": "Nur lesen",
-    "reviewOnlyTooltip": "Nur lesen: Dieses Mitglied liest und berichtet. Bearbeitungen und Befehle werden abgelehnt, und der Modus des Leaders ändert es nicht. Wählen Sie einen anderen Modus, um den Schreibschutz aufzuheben."
+    "reviewOnlyTooltip": "Nur lesen: Dieses Mitglied liest und berichtet. Bearbeitungen und Befehle werden abgelehnt, und der Modus des Leaders ändert es nicht. Wählen Sie einen anderen Modus, um den Schreibschutz aufzuheben.",
+    "changeTitle": "Teamberechtigungen auf „{{policy}}“ ändern?",
+    "changeToReadOnly": "Jedes Mitglied startet schreibgeschützt neu: Es liest und berichtet, und die Modi sind gesperrt. Die Unterhaltungen bleiben erhalten.",
+    "changeToFullAccess": "Jedes Mitglied startet mit Vollzugriff neu, außer den schreibgeschützt markierten Mitgliedern. Modi können wieder gewählt werden. Die Unterhaltungen bleiben erhalten.",
+    "changeConfirm": "Ändern",
+    "changeSuccess": "Teamberechtigungen geändert",
+    "changeBusy": "Ein Mitglied arbeitet noch. Versuchen Sie es erneut, wenn es fertig ist.",
+    "changeFailed": "Teamberechtigungen konnten nicht geändert werden"
   },
   "attention": {
     "badge": "Wartet auf Sie",

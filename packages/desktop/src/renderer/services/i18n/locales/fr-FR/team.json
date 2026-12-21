@@ -203,7 +203,14 @@
     "readOnlyBadge": "Lecture seule",
     "readOnlyTooltip": "Équipe en lecture seule : modifications et commandes refusées pour Claude, Codex et Antigravity ; les autres IA demandent votre validation. Les modes sont verrouillés.",
     "reviewOnlyBadge": "Lecture seule",
-    "reviewOnlyTooltip": "Lecture seule : ce membre lit et rend compte. Ses modifications et ses commandes sont refusées, et le mode du chef ne le change pas. Choisissez un autre mode pour lever la lecture seule."
+    "reviewOnlyTooltip": "Lecture seule : ce membre lit et rend compte. Ses modifications et ses commandes sont refusées, et le mode du chef ne le change pas. Choisissez un autre mode pour lever la lecture seule.",
+    "changeTitle": "Passer les droits de l'équipe en « {{policy}} » ?",
+    "changeToReadOnly": "Chaque membre redémarre en lecture seule : il lit et rend compte, et les modes sont bloqués. Les conversations sont gardées.",
+    "changeToFullAccess": "Chaque membre redémarre en accès complet, sauf ceux marqués en lecture seule. Les modes peuvent de nouveau être choisis. Les conversations sont gardées.",
+    "changeConfirm": "Changer",
+    "changeSuccess": "Droits de l'équipe changés",
+    "changeBusy": "Un membre travaille encore. Réessayez quand il aura fini.",
+    "changeFailed": "Impossible de changer les droits de l'équipe"
   },
   "attention": {
     "badge": "Attend votre réponse",

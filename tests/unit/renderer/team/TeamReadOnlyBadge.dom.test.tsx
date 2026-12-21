@@ -8,7 +8,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-import TeamReadOnlyBadge from '@/renderer/pages/team/components/TeamReadOnlyBadge';
+import TeamReadOnlyBadge from '@/renderer/pages/team/components/permission/TeamReadOnlyBadge';
 
 describe('TeamReadOnlyBadge', () => {
   it('names a read-only team by default', () => {
