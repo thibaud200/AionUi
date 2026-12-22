@@ -81,6 +81,41 @@ describe('teamMapper', () => {
     expect(fromBackendTeam({ ...base, permission_policy: 'something-else' }).permission_policy).toBe('full_access');
   });
 
+  it('reads the review-only member flag and the modes-before-start choice', () => {
+    const contextReset = { supported: false, availability: 'unsupported' };
+    const team = fromBackendTeam({
+      id: 'team-1',
+      name: 'Alpha',
+      workspace: '/tmp/ws',
+      workspace_mode: 'shared',
+      member_modes_before_start: true,
+      assistants: [
+        { slot_id: 's1', conversation_id: 'c1', role: 'lead', backend: 'claude', context_reset: contextReset },
+        {
+          slot_id: 's2',
+          conversation_id: 'c2',
+          role: 'teammate',
+          backend: 'codex',
+          read_only: true,
+          context_reset: contextReset,
+        },
+      ],
+    });
+    expect(team.member_modes_before_start).toBe(true);
+    expect(team.assistants.map((assistant) => assistant.read_only)).toEqual([false, true]);
+    expect(
+      fromBackendTeam({ id: 't', name: 'n', workspace: '', workspace_mode: 'shared', assistants: [] })
+        .member_modes_before_start
+    ).toBe(false);
+  });
+
+  it('sends read_only for a review-only member only', () => {
+    const base = { role: 'teammate' as const, assistant_name: 'Codex', assistant_id: 'assistant-1' };
+    expect(toBackendAssistant({ ...base, read_only: true })).toMatchObject({ read_only: true });
+    expect(toBackendAssistant(base)).not.toHaveProperty('read_only');
+    expect(toBackendAssistant({ ...base, read_only: false })).not.toHaveProperty('read_only');
+  });
+
   it('prefers assistant-first team response fields while keeping legacy aliases hydrated', () => {
     const team = fromBackendTeam({
       id: 'team-1',

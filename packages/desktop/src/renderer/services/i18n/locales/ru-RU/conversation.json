@@ -87,13 +87,13 @@
     "archive": "Архивировать",
     "archiveSuccess": "Архивировано",
     "archiveFailed": "Не удалось архивировать",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving..."
+    "batchArchive": "Массовое архивирование",
+    "batchArchiveConfirm": "Архивировать выбранные темы ({{count}})? Их можно восстановить или удалить в разделе «Архив» в настройках.",
+    "batchArchiveSuccess": "Архивировано тем: {{count}}",
+    "archiveProject": "Архивировать проект",
+    "archiveProjectTitle": "Архивировать проект",
+    "archiveProjectConfirm": "Архивировать проект «{{name}}»? Его чаты ({{count}}) тоже будут архивированы. Их можно восстановить или удалить в разделе «Архив» в настройках.",
+    "archiving": "Архивирование..."
   },
   "historySearch": {
     "tooltip": "Поиск сообщений",

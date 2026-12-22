@@ -82,6 +82,7 @@ import type {
   TTeam,
   TeamAssistant,
   TeamContextResetResponse,
+  TeamPermissionPolicy,
 } from '../types/team/teamTypes';
 import type {
   AutoUpdateReadyResult,
@@ -2256,6 +2257,7 @@ export const team = {
       agents: p.agents.map(toBackendAssistant),
       ...(p.workspace ? { workspace: p.workspace } : {}),
       ...(p.permission_policy ? { permission_policy: p.permission_policy } : {}),
+      ...(p.member_modes_before_start ? { member_modes_before_start: true } : {}),
     })),
     fromBackendTeam
   ),
@@ -2306,6 +2308,11 @@ export const team = {
   renameTeam: httpPatch<void, { id: string; name: string }>(
     (p) => `/api/teams/${p.id}/name`,
     (p) => ({ name: p.name })
+  ),
+  /** Change the team's permissions after creation; the members restart under them. */
+  setPermissionPolicy: httpPatch<void, { team_id: string; permission_policy: TeamPermissionPolicy }>(
+    (p) => `/api/teams/${p.team_id}/permission-policy`,
+    (p) => ({ permission_policy: p.permission_policy })
   ),
   setSessionMode: httpPost<void, { team_id: string; session_mode: string }>(
     (p) => `/api/teams/${p.team_id}/session-mode`,

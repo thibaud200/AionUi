@@ -16,9 +16,9 @@
     "renameCancel": "Annuler",
     "renameSuccess": "Équipe renommée",
     "deleteSuccess": "Équipe supprimée",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "Archiver",
+    "archiveSuccess": "Équipe archivée",
+    "archiveFailed": "Échec de l'archivage de l'équipe"
   },
   "newAgent": "Nouvel agent",
   "noMessages": "Aucun message pour l'instant.",
@@ -78,7 +78,11 @@
     "permissionReadOnly": "Lecture seule (recommandé)",
     "permissionReadOnlyDesc": "La lecture se fait sans validation. Modifications et commandes sont refusées pour Claude, Codex et Antigravity ; les autres IA demandent votre validation.",
     "permissionFullAccess": "Accès complet",
-    "permissionFullAccessDesc": "Les membres peuvent modifier des fichiers et lancer des commandes. Chacun demande une validation selon son mode."
+    "permissionFullAccessDesc": "Les membres peuvent modifier des fichiers et lancer des commandes. Chacun demande une validation selon son mode.",
+    "reviewOnly": "Lecture seule",
+    "reviewOnlyHelp": "Ce membre démarre en lecture seule : il lit et rend compte, sans modifier de fichier ni lancer de commande, et le mode choisi pour le chef ne le change pas. Vous pourrez lever la lecture seule ensuite en choisissant un autre mode dans sa conversation.",
+    "memberModesBeforeStart": "Choisir le mode de chaque membre avant son lancement",
+    "memberModesBeforeStartHelp": "Coché : vous pouvez choisir le mode de chaque membre dans sa conversation, même avant qu'il démarre, et mettre un membre en lecture seule dès la création. Décoché : comme avant, le mode d'un membre ne se change que pendant qu'il travaille. Dans les deux cas, un mode choisi chez le chef s'applique aux autres membres, sauf à ceux en lecture seule."
   },
   "removeAgent": {
     "confirmTitle": "Retirer un membre de l'équipe",
@@ -197,7 +201,16 @@
   },
   "permission": {
     "readOnlyBadge": "Lecture seule",
-    "readOnlyTooltip": "Équipe en lecture seule : modifications et commandes refusées pour Claude, Codex et Antigravity ; les autres IA demandent votre validation. Les modes sont verrouillés."
+    "readOnlyTooltip": "Équipe en lecture seule : modifications et commandes refusées pour Claude, Codex et Antigravity ; les autres IA demandent votre validation. Les modes sont verrouillés.",
+    "reviewOnlyBadge": "Lecture seule",
+    "reviewOnlyTooltip": "Lecture seule : ce membre lit et rend compte. Ses modifications et ses commandes sont refusées, et le mode du chef ne le change pas. Choisissez un autre mode pour lever la lecture seule.",
+    "changeTitle": "Passer les droits de l'équipe en « {{policy}} » ?",
+    "changeToReadOnly": "Chaque membre redémarre en lecture seule : il lit et rend compte, et les modes sont bloqués. Les conversations sont gardées.",
+    "changeToFullAccess": "Chaque membre redémarre en accès complet, sauf ceux marqués en lecture seule. Les modes peuvent de nouveau être choisis. Les conversations sont gardées.",
+    "changeConfirm": "Changer",
+    "changeSuccess": "Droits de l'équipe changés",
+    "changeBusy": "Un membre travaille encore. Réessayez quand il aura fini.",
+    "changeFailed": "Impossible de changer les droits de l'équipe"
   },
   "attention": {
     "badge": "Attend votre réponse",

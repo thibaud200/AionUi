@@ -23,7 +23,10 @@ import type {
  * runtime backend / conversation type are derived server-side from the
  * assistant, so callers only supply assistant identity, role, and model.
  */
-export type TeamAssistantInput = Pick<TeamAssistant, 'role' | 'assistant_name' | 'assistant_id' | 'model'>;
+export type TeamAssistantInput = Pick<
+  TeamAssistant,
+  'role' | 'assistant_name' | 'assistant_id' | 'model' | 'read_only'
+>;
 
 export type ICreateTeamParams = {
   user_id: string;
@@ -33,6 +36,8 @@ export type ICreateTeamParams = {
   agents: TeamAssistantInput[];
   /** Omitted → the backend creates a read-only team. */
   permission_policy?: TeamPermissionPolicy;
+  /** Lets each member's mode be picked before it starts. Omitted → off. */
+  member_modes_before_start?: boolean;
 };
 
 export type IAddTeamAssistantParams = {
@@ -119,6 +124,7 @@ export function fromBackendAssistant(raw: unknown): TeamAssistant {
     model: r.model as string | undefined,
     pending_confirmations: (r.pending_confirmations ?? r.pendingConfirmations ?? 0) as number,
     context_reset: toContextResetCapability(r.context_reset),
+    read_only: r.read_only === true,
   };
 }
 
@@ -150,6 +156,7 @@ export function fromBackendTeam(raw: unknown): TTeam {
     agents: assistants,
     session_mode: r.session_mode as string | undefined,
     permission_policy: toPermissionPolicy(r.permission_policy),
+    member_modes_before_start: r.member_modes_before_start === true,
     created_at: (r.created_at as number | undefined) ?? 0,
     updated_at: (r.updated_at as number | undefined) ?? 0,
   };
@@ -175,5 +182,6 @@ export function toBackendAssistant(a: TeamAssistantInput): Record<string, unknow
     role: a.role === 'leader' ? 'lead' : a.role,
     model: a.model || 'default',
     assistant_id: a.assistant_id,
+    ...(a.read_only ? { read_only: true } : {}),
   };
 }

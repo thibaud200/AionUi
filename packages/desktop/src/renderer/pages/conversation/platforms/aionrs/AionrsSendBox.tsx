@@ -37,7 +37,7 @@ import { getChatSurfaceWidthClass } from '@/renderer/pages/conversation/utils/ch
 import { ensureConversationRuntime } from '@/renderer/pages/conversation/utils/ensureConversationRuntime';
 import { usePreviewContext } from '@/renderer/pages/conversation/Preview';
 import { useTeamPermission } from '@/renderer/pages/team/hooks/TeamPermissionContext';
-import TeamReadOnlyBadge from '@/renderer/pages/team/components/TeamReadOnlyBadge';
+import TeamReadOnlyBadge from '@/renderer/pages/team/components/permission/TeamReadOnlyBadge';
 import type { TeamSendBoxRuntime } from '@/renderer/pages/team/components/teamSendRuntime';
 import { allSupportedExts } from '@/renderer/services/FileService';
 import { iconColors } from '@/renderer/styles/colors';
@@ -144,7 +144,11 @@ const AionrsSendBox: React.FC<{
   const { current_model } = modelSelection;
   const teamPermission = useTeamPermission();
   const propagateMode = teamPermission?.propagateMode;
-  // A read-only team locks every member's mode: show the lock, not the picker.
+  // A read-only team locks every member's mode, and a review-only member its
+  // own: show the lock, not the picker.
+  const reviewOnly = Boolean(teamPermission?.isReviewOnly?.(conversation_id));
+  // Only a read-only team locks the mode. A member marked read-only in a
+  // full-access team keeps its picker: choosing a mode lifts the mark.
   const teamReadOnly = Boolean(teamPermission?.isReadOnly);
 
   const { thought, running, turnStartedAtMs, setActiveMsgId, setWaitingResponse, resetState } = useAionrsMessage(
@@ -807,9 +811,10 @@ const AionrsSendBox: React.FC<{
         }
         rightTools={
           <div className='flex items-center gap-8px min-w-0'>
-            {teamReadOnly ? (
-              <TeamReadOnlyBadge iconColor={iconColors.secondary} />
-            ) : (
+            {(teamReadOnly || reviewOnly) && (
+              <TeamReadOnlyBadge iconColor={iconColors.secondary} reviewOnly={reviewOnly && !teamReadOnly} />
+            )}
+            {!teamReadOnly && (
               <AgentModeSelector
                 backend='aionrs'
                 conversation_id={conversation_id}

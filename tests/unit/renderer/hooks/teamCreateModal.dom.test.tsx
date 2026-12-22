@@ -321,6 +321,63 @@ describe('TeamCreateModal', () => {
     expect(createTeamInvokeMock.mock.calls[0][0].permission_policy).toBe('full_access');
   });
 
+  it('marks a teammate read-only once modes may be picked before start in a full-access team', async () => {
+    render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    fireEvent.click(screen.getByText('Full access'));
+    fireEvent.change(screen.getByPlaceholderText('Team name'), {
+      target: { value: 'Review Team' },
+    });
+    fireEvent.click(screen.getByTestId('team-create-agent-option-bare-aionrs'));
+    fireEvent.click(screen.getByTestId('team-create-agent-option-bare-aionrs'));
+
+    // The per-member box only comes with "choose each member's mode".
+    expect(screen.queryByText('Read-only')).toBeNull();
+    expect(screen.getByTestId('team-create-member-modes-before-start-help')).toBeTruthy();
+    fireEvent.click(screen.getByText("Choose each member's mode before it starts"));
+
+    // The Leader cannot be read-only: only the teammate offers the box, with its help bullet.
+    const reviewBoxes = screen.getAllByText('Read-only');
+    expect(reviewBoxes).toHaveLength(1);
+    expect(document.querySelectorAll('[data-testid^="team-create-member-review-help-"]')).toHaveLength(1);
+    fireEvent.click(reviewBoxes[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Create' }));
+
+    await waitFor(() => expect(createTeamInvokeMock).toHaveBeenCalledTimes(1));
+    const payload = createTeamInvokeMock.mock.calls[0][0];
+    expect(payload.member_modes_before_start).toBe(true);
+    expect(payload.agents[0].role).toBe('leader');
+    expect(payload.agents[0]).not.toHaveProperty('read_only');
+    expect(payload.agents[1].read_only).toBe(true);
+  });
+
+  it('keeps the default when the boxes are left alone, and offers neither in a read-only team', async () => {
+    render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    fireEvent.change(screen.getByPlaceholderText('Team name'), {
+      target: { value: 'Plain Team' },
+    });
+    fireEvent.click(screen.getByTestId('team-create-agent-option-bare-aionrs'));
+    fireEvent.click(screen.getByTestId('team-create-agent-option-bare-aionrs'));
+    expect(screen.queryByText('Read-only')).toBeNull();
+    expect(screen.queryByTestId('team-create-member-modes-before-start')).toBeNull();
+
+    fireEvent.click(screen.getByText('Full access'));
+    expect(screen.queryByText('Read-only')).toBeNull();
+    // Marking a member then unticking "choose each member's mode" drops the mark.
+    const modesBox = screen.getByText("Choose each member's mode before it starts");
+    fireEvent.click(modesBox);
+    fireEvent.click(screen.getByText('Read-only'));
+    fireEvent.click(modesBox);
+    expect(screen.queryByText('Read-only')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Create' }));
+
+    await waitFor(() => expect(createTeamInvokeMock).toHaveBeenCalledTimes(1));
+    const payload = createTeamInvokeMock.mock.calls[0][0];
+    expect(payload).not.toHaveProperty('member_modes_before_start');
+    expect(payload.agents.some((agent: { read_only?: boolean }) => agent.read_only)).toBe(false);
+  });
+
   it('selectedMembers_allows_duplicate_assistant_instances', async () => {
     render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
 

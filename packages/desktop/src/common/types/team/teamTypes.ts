@@ -52,6 +52,11 @@ export type TeamAssistant = {
   model?: string;
   pending_confirmations?: number;
   context_reset: TeamContextResetCapability;
+  /**
+   * Review-only member, chosen at creation: it reads and reports but never
+   * edits files or runs commands, and the leader's mode never reaches it.
+   */
+  read_only?: boolean;
 };
 
 /**
@@ -78,6 +83,11 @@ export type TTeam = {
   session_mode?: string;
   /** Absent on teams created before the policy existed: those are full access. */
   permission_policy?: TeamPermissionPolicy;
+  /**
+   * Chosen at creation: each member's mode can be picked in its own
+   * conversation before it starts. Off: only while it runs, or through the leader.
+   */
+  member_modes_before_start?: boolean;
   created_at: number;
   updated_at: number;
 };

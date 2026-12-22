@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Button, Input, Message, Radio } from '@arco-design/web-react';
+import { Button, Checkbox, Input, Message, Radio, Tooltip } from '@arco-design/web-react';
 import type { RefInputType } from '@arco-design/web-react/es/Input/interface';
-import { Plus } from '@icon-park/react';
+import { Help, Plus } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { ipcBridge } from '@/common';
 import type { TeamPermissionPolicy, TTeam } from '@/common/types/team/teamTypes';
@@ -52,6 +52,8 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
   const [workspace, setWorkspace] = useState('');
   // Read-only unless the user explicitly picks full access for this team.
   const [permissionPolicy, setPermissionPolicy] = useState<TeamPermissionPolicy>('read_only');
+  // Off keeps the default: a member's mode changes only while it runs, or through the Leader.
+  const [memberModesBeforeStart, setMemberModesBeforeStart] = useState(false);
   // Set by the cross-review recipe: the Leader's message box gets the brief once the team exists.
   const [isCrossReview, setIsCrossReview] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -70,6 +72,7 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
     setLeaderSelectionId(undefined);
     setWorkspace('');
     setPermissionPolicy('read_only');
+    setMemberModesBeforeStart(false);
     setIsCrossReview(false);
     setAssistantDropdownOpen(false);
     onClose();
@@ -90,6 +93,12 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
     setPermissionPolicy('read_only');
     setIsCrossReview(true);
     if (!name.trim()) setName(t('team.crossReview.name', { defaultValue: 'Cross-review' }));
+  };
+
+  const handleReviewOnlyChange = (selectionId: string, readOnly: boolean) => {
+    setSelectedMembers((members) =>
+      members.map((member) => (member.selectionId === selectionId ? { ...member, readOnly } : member))
+    );
   };
 
   const handleRemoveDraft = (selectionId: string) => {
@@ -133,12 +142,18 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
         })
       );
       const modelBySelectionId = new Map(resolvedModels);
-      const agents: TeamAssistantInput[] = selectedMembers.map((member) => ({
-        role: member.selectionId === leaderSelectionId ? 'leader' : 'teammate',
-        assistant_name: member.assistant.name,
-        assistant_id: member.assistant.id,
-        model: modelBySelectionId.get(member.selectionId),
-      }));
+      const isFullAccess = permissionPolicy === 'full_access';
+      const agents: TeamAssistantInput[] = selectedMembers.map((member) => {
+        const isLeader = member.selectionId === leaderSelectionId;
+        return {
+          role: isLeader ? 'leader' : 'teammate',
+          assistant_name: member.assistant.name,
+          assistant_id: member.assistant.id,
+          model: modelBySelectionId.get(member.selectionId),
+          // Only meaningful in a full-access team: a read-only team is read-only for everyone.
+          ...(isFullAccess && memberModesBeforeStart && !isLeader && member.readOnly ? { read_only: true } : {}),
+        };
+      });
 
       const team = await ipcBridge.team.create.invoke({
         user_id,
@@ -147,6 +162,7 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
         workspace_mode: 'shared',
         agents,
         permission_policy: permissionPolicy,
+        ...(permissionPolicy === 'full_access' && memberModesBeforeStart ? { member_modes_before_start: true } : {}),
       });
 
       // The platform bridge swallows provider errors and returns a sentinel object
@@ -255,6 +271,34 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
                   'Members may edit files and run commands. Each one asks for approval according to its mode.',
               })}
         </div>
+        {permissionPolicy === 'full_access' && (
+          <div className='mt-8px flex items-center gap-4px'>
+            <Checkbox
+              checked={memberModesBeforeStart}
+              onChange={(checked: boolean) => setMemberModesBeforeStart(checked)}
+              data-testid='team-create-member-modes-before-start'
+            >
+              <span className='text-13px leading-20px text-t-secondary'>
+                {t('team.create.memberModesBeforeStart', {
+                  defaultValue: "Choose each member's mode before it starts",
+                })}
+              </span>
+            </Checkbox>
+            <Tooltip
+              content={t('team.create.memberModesBeforeStartHelp', {
+                defaultValue:
+                  "Checked: you can pick each member's mode in its own conversation, even before it starts, and make a member read-only right at creation. Unchecked: as before, a member's mode can be changed only while it works. Either way, a mode picked for the Leader applies to the other members, except read-only ones.",
+              })}
+            >
+              <span
+                className='flex cursor-help items-center text-t-tertiary'
+                data-testid='team-create-member-modes-before-start-help'
+              >
+                <Help theme='outline' size='14' />
+              </span>
+            </Tooltip>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -288,6 +332,9 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
           leaderSelectionId={leaderSelectionId}
           onLeaderChange={setLeaderSelectionId}
           onRemove={handleRemoveDraft}
+          onReviewOnlyChange={
+            permissionPolicy === 'full_access' && memberModesBeforeStart ? handleReviewOnlyChange : undefined
+          }
         />
         <div className='mt-14px shrink-0 border-t border-border-2 pt-14px'>{teamFields}</div>
       </section>
@@ -332,6 +379,9 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
           leaderSelectionId={leaderSelectionId}
           onLeaderChange={setLeaderSelectionId}
           onRemove={handleRemoveDraft}
+          onReviewOnlyChange={
+            permissionPolicy === 'full_access' && memberModesBeforeStart ? handleReviewOnlyChange : undefined
+          }
           headerAction={addMemberDropdown}
           listBoxClassName='!max-h-[38vh]'
         />

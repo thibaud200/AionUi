@@ -1,12 +1,14 @@
 import React from 'react';
-import { Button } from '@arco-design/web-react';
-import { CloseSmall, Crown } from '@icon-park/react';
+import { Button, Checkbox, Tooltip } from '@arco-design/web-react';
+import { CloseSmall, Crown, Help } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { AssistantOptionLabel, type TeamAssistantOption } from '../assistantSelectUtils';
 
 export type TeamMemberDraft = {
   selectionId: string;
   assistant: TeamAssistantOption;
+  /** Read-only member: starts reading and reporting only; picking its mode later lifts it. */
+  readOnly?: boolean;
 };
 
 type Props = {
@@ -25,6 +27,8 @@ type Props = {
    * 内容变多时在框内滚动。
    */
   listBoxClassName?: string;
+  /** Shown for each teammate (not the Leader) when set: marks it read-only. */
+  onReviewOnlyChange?: (selectionId: string, readOnly: boolean) => void;
 };
 
 const TeamMemberDraftList: React.FC<Props> = ({
@@ -34,6 +38,7 @@ const TeamMemberDraftList: React.FC<Props> = ({
   onRemove,
   headerAction,
   listBoxClassName,
+  onReviewOnlyChange,
 }) => {
   const { t } = useTranslation();
 
@@ -92,6 +97,32 @@ const TeamMemberDraftList: React.FC<Props> = ({
               >
                 <AssistantOptionLabel assistant={member.assistant} size='large' />
                 <div className='flex flex-1 items-center justify-end gap-10px'>
+                  {onReviewOnlyChange && !isLeader && (
+                    <span className='flex items-center gap-4px'>
+                      <Checkbox
+                        checked={Boolean(member.readOnly)}
+                        onChange={(checked: boolean) => onReviewOnlyChange(member.selectionId, checked)}
+                        data-testid={`team-create-member-review-${member.selectionId}`}
+                      >
+                        <span className='text-12px leading-18px text-t-secondary'>
+                          {t('team.create.reviewOnly', { defaultValue: 'Read-only' })}
+                        </span>
+                      </Checkbox>
+                      <Tooltip
+                        content={t('team.create.reviewOnlyHelp', {
+                          defaultValue:
+                            'This member starts read-only: it reads and reports, without editing files or running commands, and the mode picked for the Leader does not change it. You can lift read-only later by picking another mode in its conversation.',
+                        })}
+                      >
+                        <span
+                          className='flex cursor-help items-center text-t-tertiary'
+                          data-testid={`team-create-member-review-help-${member.selectionId}`}
+                        >
+                          <Help theme='outline' size='14' />
+                        </span>
+                      </Tooltip>
+                    </span>
+                  )}
                   <Button
                     type='text'
                     className={`!h-26px !w-26px !min-w-26px !rounded-6px !p-0 ${

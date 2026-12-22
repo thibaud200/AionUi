@@ -16,9 +16,9 @@
     "renameCancel": "İptal",
     "renameSuccess": "Takım yeniden adlandırıldı",
     "deleteSuccess": "Takım silindi",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "Arşivle",
+    "archiveSuccess": "Ekip arşivlendi",
+    "archiveFailed": "Ekip arşivlenemedi"
   },
   "newAgent": "Yeni Asistan",
   "noMessages": "No messages yet.",
@@ -78,7 +78,11 @@
     "permissionReadOnly": "Salt okunur (önerilen)",
     "permissionReadOnlyDesc": "Okuma onay gerektirmez. Claude, Codex ve Antigravity için düzenlemeler ve komutlar reddedilir; diğer asistanlar onayınızı ister.",
     "permissionFullAccess": "Tam erişim",
-    "permissionFullAccessDesc": "Üyeler dosyaları düzenleyebilir ve komut çalıştırabilir. Her biri moduna göre onay ister."
+    "permissionFullAccessDesc": "Üyeler dosyaları düzenleyebilir ve komut çalıştırabilir. Her biri moduna göre onay ister.",
+    "reviewOnly": "Salt okunur",
+    "reviewOnlyHelp": "Bu üye salt okunur başlar: dosya düzenlemeden veya komut çalıştırmadan okur ve rapor verir; lider için seçilen mod onu değiştirmez. Daha sonra sohbetinde başka bir mod seçerek salt okunurluğu kaldırabilirsiniz.",
+    "memberModesBeforeStart": "Her üyenin modunu başlamadan önce seç",
+    "memberModesBeforeStartHelp": "İşaretli: her üyenin modunu, başlamadan önce bile kendi sohbetinde seçebilir ve bir üyeyi oluştururken salt okunur yapabilirsiniz. İşaretsiz: eskisi gibi, bir üyenin modu yalnızca çalışırken değiştirilebilir. Her iki durumda da lider için seçilen mod, salt okunur olanlar dışındaki diğer üyelere uygulanır."
   },
   "removeAgent": {
     "confirmTitle": "Takım Üyesini Kaldır",
@@ -197,7 +201,16 @@
   },
   "permission": {
     "readOnlyBadge": "Salt okunur",
-    "readOnlyTooltip": "Salt okunur takım: Claude, Codex ve Antigravity için düzenlemeler ve komutlar reddedilir; diğer asistanlar onayınızı ister. Modlar kilitlidir."
+    "readOnlyTooltip": "Salt okunur takım: Claude, Codex ve Antigravity için düzenlemeler ve komutlar reddedilir; diğer asistanlar onayınızı ister. Modlar kilitlidir.",
+    "reviewOnlyBadge": "Salt okunur",
+    "reviewOnlyTooltip": "Salt okunur: bu üye okur ve rapor verir. Düzenlemeleri ve komutları reddedilir; liderin modu onu değiştirmez. Salt okunurluğu kaldırmak için başka bir mod seçin.",
+    "changeTitle": "Takım izinleri \"{{policy}}\" olarak değiştirilsin mi?",
+    "changeToReadOnly": "Her üye salt okunur olarak yeniden başlar: okur ve rapor verir, modlar kilitlenir. Sohbetler korunur.",
+    "changeToFullAccess": "Her üye tam erişimle yeniden başlar, salt okunur işaretlenenler hariç. Modlar yeniden seçilebilir. Sohbetler korunur.",
+    "changeConfirm": "Değiştir",
+    "changeSuccess": "Takım izinleri değiştirildi",
+    "changeBusy": "Bir üye hâlâ çalışıyor. Bitirdiğinde yeniden deneyin.",
+    "changeFailed": "Takım izinleri değiştirilemedi"
   },
   "attention": {
     "badge": "Yanıtınızı bekliyor",

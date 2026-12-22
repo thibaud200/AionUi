@@ -30,6 +30,7 @@ import TeamTabs from './components/TeamTabs';
 import TeamChatView from './components/TeamChatView';
 import TeamAgentIdentity from './components/TeamAgentIdentity';
 import TeamViewToggle from './components/TeamViewToggle';
+import TeamPermissionSwitch from './components/permission/TeamPermissionSwitch';
 import TeamActivityView from './activity/TeamActivityView';
 import TeamWarmupOverlay from './components/TeamWarmupOverlay';
 import { useTeamViewMode } from './hooks/useTeamViewMode';
@@ -66,6 +67,7 @@ type TeamPageContentProps = {
   warmupPhase: TeamWarmupPhase;
   warmupRuntimeStatus: Map<string, TeamWarmupMemberState>;
   onRetryWarmup: () => void;
+  onTeamChanged: () => Promise<unknown> | void;
 };
 
 const configErrorMessageKey = (error: unknown) => {
@@ -554,6 +556,7 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
   warmupPhase,
   warmupRuntimeStatus,
   onRetryWarmup,
+  onTeamChanged,
 }) => {
   const { t } = useTranslation();
   useActiveLease({ type: 'team', id: team.id });
@@ -579,6 +582,10 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
 
   const leaderConversationId = leadAssistant?.conversation_id ?? '';
   const isLeaderAssistant = activeAssistant?.role === 'leader';
+  const reviewOnlyConversationIds = useMemo(
+    () => new Set(team.assistants.filter((assistant) => assistant.read_only).map((a) => a.conversation_id)),
+    [team.assistants]
+  );
   const allConversationIds = useMemo(
     () => assistants.map((assistant) => assistant.conversation_id).filter(Boolean),
     [assistants]
@@ -818,6 +825,8 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
       allConversationIds={allConversationIds}
       runtimeStartingConversationIds={runtimeStartingConversationIds}
       isReadOnly={team.permission_policy === 'read_only'}
+      reviewOnlyConversationIds={reviewOnlyConversationIds}
+      onReviewOnlyMemberModeChanged={onTeamChanged}
     >
       <TeamIdentityProvider colorOfConversation={colorOfConversation}>
         {messageContext}
@@ -834,7 +843,16 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
           isTemporaryWorkspace={isTeamWorkspaceTemporary}
           workspacePreferenceKey={team.id}
           onRenameTitle={onRenameTeam}
-          headerExtra={assistants.length > 1 ? <TeamViewToggle value={viewMode} onChange={setViewMode} /> : undefined}
+          headerExtra={
+            <div className='flex items-center gap-12px'>
+              <TeamPermissionSwitch
+                team_id={team.id}
+                value={team.permission_policy ?? 'read_only'}
+                onChanged={onTeamChanged}
+              />
+              {assistants.length > 1 && <TeamViewToggle value={viewMode} onChange={setViewMode} />}
+            </div>
+          }
           headerLeading={
             <span className='inline-flex w-16px h-16px items-center justify-center shrink-0 leading-none text-t-primary'>
               <Peoples theme='outline' size='16' fill='currentColor' style={{ lineHeight: 0 }} />
@@ -989,6 +1007,8 @@ const TeamPage: React.FC<Props> = ({ team }) => {
   const { user } = useAuth();
   const { mutate: globalMutate } = useSWRConfig();
   const defaultSlotId = team.assistants[0]?.slot_id ?? '';
+  // A read-only member whose mode was picked is no longer read-only: reload the roster.
+  const handleTeamChanged = useCallback(() => mutateTeam(), [mutateTeam]);
 
   const handleRemoveAssistantWithConfirm = useCallback(
     (slot_id: string) => {
@@ -1051,6 +1071,7 @@ const TeamPage: React.FC<Props> = ({ team }) => {
         warmupPhase={warmupPhase}
         warmupRuntimeStatus={warmupRuntimeStatus}
         onRetryWarmup={retryWarmup}
+        onTeamChanged={handleTeamChanged}
       />
     </TeamTabsProvider>
   );

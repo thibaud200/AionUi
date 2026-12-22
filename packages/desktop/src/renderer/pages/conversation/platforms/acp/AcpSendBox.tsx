@@ -36,7 +36,7 @@ import { useConversationRuntimeView } from '@/renderer/pages/conversation/runtim
 import { getConversationRuntimeWorkspaceErrorMessage } from '@/renderer/pages/conversation/utils/conversationCreateError';
 import { getChatSurfaceWidthClass } from '@/renderer/pages/conversation/utils/chatSurfaceWidth';
 import { useTeamPermission } from '@/renderer/pages/team/hooks/TeamPermissionContext';
-import TeamReadOnlyBadge from '@/renderer/pages/team/components/TeamReadOnlyBadge';
+import TeamReadOnlyBadge from '@/renderer/pages/team/components/permission/TeamReadOnlyBadge';
 import type { TeamSendBoxRuntime } from '@/renderer/pages/team/components/teamSendRuntime';
 import { allSupportedExts } from '@/renderer/services/FileService';
 import { iconColors } from '@/renderer/styles/colors';
@@ -130,7 +130,11 @@ const AcpSendBox: React.FC<{
   // In team mode, all agents show the permission mode selector (members don't propagate)
   const showModeSelector = true;
   const isLeaderInTeam = teamPermission && conversation_id === teamPermission.leaderConversationId;
-  // A read-only team locks every member's mode: show the lock, not the picker.
+  // A read-only team locks every member's mode, and a review-only member its
+  // own: show the lock, not the picker.
+  const reviewOnly = Boolean(teamPermission?.isReviewOnly?.(conversation_id));
+  // Only a read-only team locks the mode. A member marked read-only in a
+  // full-access team keeps its picker: choosing a mode lifts the mark.
   const teamReadOnly = Boolean(teamPermission?.isReadOnly);
   const { checkAndUpdateTitle } = useAutoTitle();
   const { atPath, uploadFile, setAtPath, setUploadFile, content, setContent } = useSendBoxDraft(conversation_id);
@@ -854,7 +858,9 @@ Please check your local CLI tool authentication status`,
         }
         rightTools={
           <div className='flex items-center gap-8px min-w-0'>
-            {showModeSelector && teamReadOnly && <TeamReadOnlyBadge iconColor={iconColors.secondary} />}
+            {showModeSelector && (teamReadOnly || reviewOnly) && (
+              <TeamReadOnlyBadge iconColor={iconColors.secondary} reviewOnly={reviewOnly && !teamReadOnly} />
+            )}
             {showModeSelector && !teamReadOnly && (
               <AgentModeSelector
                 backend={backend}

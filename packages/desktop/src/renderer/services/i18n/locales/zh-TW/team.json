@@ -78,7 +78,11 @@
     "permissionReadOnly": "唯讀（建議）",
     "permissionReadOnlyDesc": "閱讀無需審核。Claude、Codex 和 Antigravity 的編輯和命令會被拒絕；其他助理會請求你的審核。",
     "permissionFullAccess": "完整存取",
-    "permissionFullAccessDesc": "成員可以編輯檔案並執行命令，並依各自的模式請求審核。"
+    "permissionFullAccessDesc": "成員可以編輯檔案並執行命令，並依各自的模式請求審核。",
+    "reviewOnly": "唯讀",
+    "reviewOnlyHelp": "該成員以唯讀方式啟動：只讀取並回報，不編輯檔案也不執行命令，為 Leader 選擇的模式也不會改變它。之後在它的對話中選擇其他模式即可解除唯讀。",
+    "memberModesBeforeStart": "在成員啟動前選擇其模式",
+    "memberModesBeforeStartHelp": "勾選：可以在每位成員自己的對話中選擇其模式，即使它尚未啟動，並可在建立時把成員設為唯讀。不勾選：與以前一樣，成員的模式只能在其工作時變更。無論哪種情況，為 Leader 選擇的模式都會套用到其他成員，唯讀成員除外。"
   },
   "removeAgent": {
     "confirmTitle": "移除團隊成員",
@@ -197,7 +201,16 @@
   },
   "permission": {
     "readOnlyBadge": "唯讀",
-    "readOnlyTooltip": "唯讀團隊：Claude、Codex 和 Antigravity 的編輯和命令會被拒絕；其他助理會請求你的審核。模式已鎖定。"
+    "readOnlyTooltip": "唯讀團隊：Claude、Codex 和 Antigravity 的編輯和命令會被拒絕；其他助理會請求你的審核。模式已鎖定。",
+    "reviewOnlyBadge": "唯讀",
+    "reviewOnlyTooltip": "唯讀：該成員只讀取並回報。其編輯和命令會被拒絕，Leader 的模式也不會改變它。選擇其他模式即可解除唯讀。",
+    "changeTitle": "將團隊權限改為「{{policy}}」？",
+    "changeToReadOnly": "每位成員都會以唯讀方式重新啟動：只讀取並回報，模式被鎖定。對話會保留。",
+    "changeToFullAccess": "每位成員都會以完整存取方式重新啟動，標記為唯讀的成員除外。可以重新選擇模式。對話會保留。",
+    "changeConfirm": "變更",
+    "changeSuccess": "團隊權限已變更",
+    "changeBusy": "仍有成員在工作。請在其完成後重試。",
+    "changeFailed": "無法變更團隊權限"
   },
   "attention": {
     "badge": "等待你的回覆",

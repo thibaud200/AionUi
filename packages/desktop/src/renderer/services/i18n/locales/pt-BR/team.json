@@ -16,9 +16,9 @@
     "renameCancel": "Cancelar",
     "renameSuccess": "Equipe renomeada",
     "deleteSuccess": "Equipe excluída",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "Arquivar",
+    "archiveSuccess": "Equipe arquivada",
+    "archiveFailed": "Falha ao arquivar a equipe"
   },
   "newAgent": "Novo Assistente",
   "noMessages": "Nenhuma mensagem ainda.",
@@ -78,7 +78,11 @@
     "permissionReadOnly": "Somente leitura (recomendado)",
     "permissionReadOnlyDesc": "A leitura não precisa de aprovação. Edições e comandos são recusados para Claude, Codex e Antigravity; os outros assistentes pedem sua aprovação.",
     "permissionFullAccess": "Acesso total",
-    "permissionFullAccessDesc": "Os membros podem editar arquivos e executar comandos. Cada um pede aprovação conforme seu modo."
+    "permissionFullAccessDesc": "Os membros podem editar arquivos e executar comandos. Cada um pede aprovação conforme seu modo.",
+    "reviewOnly": "Somente leitura",
+    "reviewOnlyHelp": "Este membro começa em somente leitura: lê e relata, sem editar arquivos nem executar comandos, e o modo escolhido para o líder não o altera. Você pode tirar a somente leitura depois escolhendo outro modo na conversa dele.",
+    "memberModesBeforeStart": "Escolher o modo de cada membro antes de iniciar",
+    "memberModesBeforeStartHelp": "Marcado: você pode escolher o modo de cada membro na conversa dele, mesmo antes de iniciar, e deixar um membro em somente leitura já na criação. Desmarcado: como antes, o modo de um membro só muda enquanto ele trabalha. Em ambos os casos, um modo escolhido para o líder vale para os outros membros, exceto os de somente leitura."
   },
   "removeAgent": {
     "confirmTitle": "Remover Membro da Equipe",
@@ -197,7 +201,16 @@
   },
   "permission": {
     "readOnlyBadge": "Somente leitura",
-    "readOnlyTooltip": "Equipe somente leitura: edições e comandos recusados para Claude, Codex e Antigravity; os outros assistentes pedem sua aprovação. Os modos estão bloqueados."
+    "readOnlyTooltip": "Equipe somente leitura: edições e comandos recusados para Claude, Codex e Antigravity; os outros assistentes pedem sua aprovação. Os modos estão bloqueados.",
+    "reviewOnlyBadge": "Somente leitura",
+    "reviewOnlyTooltip": "Somente leitura: este membro lê e relata. Edições e comandos são recusados, e o modo do líder não o altera. Escolha outro modo para tirar a somente leitura.",
+    "changeTitle": "Mudar as permissões da equipe para \"{{policy}}\"?",
+    "changeToReadOnly": "Cada membro reinicia em somente leitura: lê e relata, e os modos ficam bloqueados. As conversas são mantidas.",
+    "changeToFullAccess": "Cada membro reinicia com acesso total, exceto os marcados como somente leitura. Os modos podem ser escolhidos de novo. As conversas são mantidas.",
+    "changeConfirm": "Mudar",
+    "changeSuccess": "Permissões da equipe alteradas",
+    "changeBusy": "Um membro ainda está trabalhando. Tente de novo quando ele terminar.",
+    "changeFailed": "Não foi possível mudar as permissões da equipe"
   },
   "attention": {
     "badge": "Aguardando você",

@@ -83,13 +83,13 @@
     "archive": "بایگانی",
     "archiveSuccess": "بایگانی شد",
     "archiveFailed": "بایگانی ناموفق بود",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving..."
+    "batchArchive": "بایگانی گروهی",
+    "batchArchiveConfirm": "{{count}} موضوع انتخاب‌شده بایگانی شود؟ می‌توانید آن‌ها را از بخش بایگانی در تنظیمات بازیابی یا حذف کنید.",
+    "batchArchiveSuccess": "{{count}} موضوع بایگانی شد",
+    "archiveProject": "بایگانی پروژه",
+    "archiveProjectTitle": "بایگانی پروژه",
+    "archiveProjectConfirm": "پروژه «{{name}}» بایگانی شود؟ {{count}} گفتگوی آن نیز بایگانی می‌شود. می‌توانید آن‌ها را از بخش بایگانی در تنظیمات بازیابی یا حذف کنید.",
+    "archiving": "در حال بایگانی..."
   },
   "historySearch": {
     "tooltip": "جستجوی پیام‌ها",

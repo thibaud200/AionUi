@@ -16,9 +16,9 @@
     "renameCancel": "キャンセル",
     "renameSuccess": "チーム名を変更しました",
     "deleteSuccess": "チームを削除しました",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "アーカイブ",
+    "archiveSuccess": "チームをアーカイブしました",
+    "archiveFailed": "チームのアーカイブに失敗しました"
   },
   "newAgent": "新しいアシスタント",
   "noMessages": "No messages yet.",
@@ -78,7 +78,11 @@
     "permissionReadOnly": "読み取り専用（推奨）",
     "permissionReadOnlyDesc": "読み取りに承認は不要です。Claude・Codex・Antigravity では編集とコマンドは拒否され、その他のアシスタントは承認を求めます。",
     "permissionFullAccess": "フルアクセス",
-    "permissionFullAccessDesc": "メンバーはファイルの編集やコマンドの実行ができます。各メンバーはモードに応じて承認を求めます。"
+    "permissionFullAccessDesc": "メンバーはファイルの編集やコマンドの実行ができます。各メンバーはモードに応じて承認を求めます。",
+    "reviewOnly": "読み取り専用",
+    "reviewOnlyHelp": "このメンバーは読み取り専用で開始します。ファイルの編集やコマンドの実行はせず、読んで報告します。リーダーに選んだモードの影響も受けません。後でこのメンバーの会話で別のモードを選ぶと、読み取り専用を解除できます。",
+    "memberModesBeforeStart": "開始前に各メンバーのモードを選ぶ",
+    "memberModesBeforeStartHelp": "オン：各メンバーのモードを開始前でもそのメンバーの会話で選べ、作成時にメンバーを読み取り専用にできます。オフ：これまでどおり、メンバーのモードは作業中にのみ変更できます。どちらの場合も、リーダーで選んだモードは読み取り専用のメンバーを除く他のメンバーに適用されます。"
   },
   "removeAgent": {
     "confirmTitle": "チームメンバーを削除",
@@ -197,7 +201,16 @@
   },
   "permission": {
     "readOnlyBadge": "読み取り専用",
-    "readOnlyTooltip": "読み取り専用チーム：Claude・Codex・Antigravity では編集とコマンドは拒否され、その他のアシスタントは承認を求めます。モードはロックされています。"
+    "readOnlyTooltip": "読み取り専用チーム：Claude・Codex・Antigravity では編集とコマンドは拒否され、その他のアシスタントは承認を求めます。モードはロックされています。",
+    "reviewOnlyBadge": "読み取り専用",
+    "reviewOnlyTooltip": "読み取り専用：このメンバーは読んで報告します。編集とコマンドは拒否され、リーダーのモードでも変わりません。別のモードを選ぶと読み取り専用を解除します。",
+    "changeTitle": "チームの権限を「{{policy}}」に変更しますか？",
+    "changeToReadOnly": "各メンバーは読み取り専用で再起動します。読んで報告し、モードはロックされます。会話は保持されます。",
+    "changeToFullAccess": "各メンバーはフルアクセスで再起動します（読み取り専用に設定したメンバーを除く）。モードを再び選べます。会話は保持されます。",
+    "changeConfirm": "変更",
+    "changeSuccess": "チームの権限を変更しました",
+    "changeBusy": "作業中のメンバーがいます。終了後にもう一度お試しください。",
+    "changeFailed": "チームの権限を変更できませんでした"
   },
   "attention": {
     "badge": "回答待ち",

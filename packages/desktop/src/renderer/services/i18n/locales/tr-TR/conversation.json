@@ -83,13 +83,13 @@
     "archive": "Arşivle",
     "archiveSuccess": "Arşivlendi",
     "archiveFailed": "Arşivleme başarısız",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving..."
+    "batchArchive": "Toplu arşivle",
+    "batchArchiveConfirm": "Seçili {{count}} sohbet arşivlensin mi? Bunları Ayarlar'daki Arşiv bölümünden geri yükleyebilir veya silebilirsiniz.",
+    "batchArchiveSuccess": "{{count}} sohbet arşivlendi",
+    "archiveProject": "Projeyi arşivle",
+    "archiveProjectTitle": "Projeyi arşivle",
+    "archiveProjectConfirm": "\"{{name}}\" projesi arşivlensin mi? {{count}} sohbeti de arşivlenecek. Bunları Ayarlar'daki Arşiv bölümünden geri yükleyebilir veya silebilirsiniz.",
+    "archiving": "Arşivleniyor..."
   },
   "historySearch": {
     "tooltip": "Mesajları ara",
